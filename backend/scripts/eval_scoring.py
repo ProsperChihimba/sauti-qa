@@ -118,10 +118,14 @@ def evaluate(results: list[dict], sc) -> dict:
     low_conf_on_wrong = 0
     case_rows = []
 
+    failed_cases = []
     for r in results:
         c, v = r["case"], r["validated"]
         if r["error"]:
+            # The model was never consulted: placeholder answers must not count.
             errors += 1
+            failed_cases.append({"case": c["id"], "error": r["error"]})
+            continue
         got = {i.criterion_id: i for i in v.items}
         exp = c["expected_norm"]
         agree = 0
@@ -173,8 +177,9 @@ def evaluate(results: list[dict], sc) -> dict:
     total_agree = sum(p["agree"] for p in per_crit.values())
     pct = lambda a, b: round(100 * a / b, 1) if b else None  # noqa: E731
     return {
-        "cases": len(results),
+        "cases": len(results) - errors,
         "errors": errors,
+        "failed_cases": failed_cases,
         "criterion_agreement_pct": pct(total_agree, total_n),
         "criterion_labels": total_n,
         "critical_failures_caught": f"{critical_caught}/{critical_expected}",
@@ -187,7 +192,8 @@ def evaluate(results: list[dict], sc) -> dict:
         "evidence_verbatim_pct": pct(quotes - not_verbatim, quotes),
         "repaired_items": repaired_items,
         "wrong_answers_flagged_low_confidence": f"{low_conf_on_wrong}/{len(disagreements)}",
-        "avg_seconds_per_call": round(sum(r["seconds"] for r in results) / max(len(results), 1), 1),
+        "avg_seconds_per_call": round(sum(r["seconds"] for r in results if not r["error"])
+                                      / max(len(results) - errors, 1), 1),
         "per_criterion": {
             cid: {"label": crit[cid].label, "critical": crit[cid].critical, "n": p["n"],
                   "agreement_pct": pct(p["agree"], p["n"]), "confusion": dict(p["confusion"])}
@@ -203,7 +209,7 @@ def markdown(summary: dict, provider_name: str, model: str) -> str:
     lines = [f"# Scoring evaluation: {provider_name} {model}", "",
              "| Metric | Result |", "|---|---|"]
     for key, label in [
-        ("cases", "Cases"), ("errors", "Provider errors"),
+        ("cases", "Cases scored"), ("errors", "Cases NOT scored (provider error, excluded from all metrics)"),
         ("criterion_agreement_pct", "Criterion agreement with analyst (%)"),
         ("critical_failures_caught", "Critical failures caught"), ("false_auto_fails", "False auto-fails"),
         ("required_flags_raised", "Required flags raised"), ("forbidden_flags_raised", "Wrong flags raised"),
@@ -214,6 +220,9 @@ def markdown(summary: dict, provider_name: str, model: str) -> str:
         ("avg_seconds_per_call", "Average seconds per call"),
     ]:
         lines.append(f"| {label} | {s[key]} |")
+    if s["errors"]:
+        first = s["failed_cases"][0]["error"]
+        lines += ["", f"**Warning: {s['errors']} case(s) failed and are excluded. First error: {first}**"]
     lines += ["", "## Per criterion (weakest first)", "", "| Criterion | Labels | Agreement | Mistakes |",
               "|---|---|---|---|"]
     for p in s["per_criterion"].values():
@@ -263,6 +272,8 @@ def main() -> None:
     (out / "report.md").write_text(report, encoding="utf-8")
     print(report.split("## Per criterion")[0])
     print(f"Full report: {out / 'report.md'}")
+    if summary["errors"] == len(results):
+        sys.exit(f"Every case failed: {summary['failed_cases'][0]['error']}")
 
 
 if __name__ == "__main__":
