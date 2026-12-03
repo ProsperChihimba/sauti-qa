@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import yaml  # noqa: E402
 
+from app.config import get_settings  # noqa: E402
 from app.services.scoring.compute import compute_score  # noqa: E402
 from app.services.scoring.scorecard import load_seed  # noqa: E402
 from app.services.scoring.validate import validate_and_repair  # noqa: E402
@@ -111,17 +112,25 @@ def evaluate(results: list[dict], sc) -> dict:
     crit = sc.by_id()
     per_crit = defaultdict(lambda: {"n": 0, "agree": 0, "confusion": Counter()})
     disagreements = []
-    critical_expected = critical_caught = false_autofail = 0
+    critical_expected = critical_caught = 0
+    false_autofail_cases: list[str] = []
     flag_req = flag_hit = flag_forb = flag_false = 0
     res_n = res_ok = sent_n = sent_ok = 0
     quotes = not_verbatim = repaired_items = errors = 0
     low_conf_on_wrong = 0
+    threshold = get_settings().review_confidence_threshold  # same cut-off as review routing
     case_rows = []
 
     for r in results:
         c, v = r["case"], r["validated"]
         if r["error"]:
+            # The model never answered: leave the case out of every metric, or the repair
+            # placeholders would count as answers (and could look like caught failures).
             errors += 1
+            case_rows.append({"case": c["id"], "agreement": "-", "score": None, "auto_fail": False,
+                              "expected_auto_fail": None, "flags": [], "resolution": "-",
+                              "seconds": round(r["seconds"], 1), "error": r["error"], "repairs": 0})
+            continue
         got = {i.criterion_id: i for i in v.items}
         exp = c["expected_norm"]
         agree = 0
@@ -135,7 +144,7 @@ def evaluate(results: list[dict], sc) -> dict:
                 pc["agree"] += 1
                 agree += 1
             else:
-                low_conf_on_wrong += int(bool(it) and it.confidence < 0.6)
+                low_conf_on_wrong += int(bool(it) and it.confidence < threshold)
                 disagreements.append({"case": c["id"], "criterion": cid, "expected": want, "got": have,
                                       "confidence": it.confidence if it else None,
                                       "quote": it.evidence_quote if it else None,
@@ -144,8 +153,10 @@ def evaluate(results: list[dict], sc) -> dict:
         if exp_autofail:
             critical_expected += 1
             critical_caught += int(r["score"].auto_fail)
-        elif r["score"].auto_fail and all(exp.get(k) == "yes" for k, cr in crit.items() if cr.critical):
-            false_autofail += 1
+        elif r["score"].auto_fail:
+            # Any auto-fail on a call with no expected critical failure, including calls whose
+            # critical labels are unscored ("?") or absent.
+            false_autofail_cases.append(c["id"])
         raised = {f["type"] for f in v.flags}
         for f in c.get("flags_required") or []:
             flag_req += 1
@@ -169,6 +180,7 @@ def evaluate(results: list[dict], sc) -> dict:
                           "flags": sorted(raised), "resolution": v.resolution_status, "sentiment": v.sentiment,
                           "seconds": round(r["seconds"], 1), "error": r["error"], "repairs": len(v.repair_log)})
 
+    scored = [r for r in results if not r["error"]]
     total_n = sum(p["n"] for p in per_crit.values())
     total_agree = sum(p["agree"] for p in per_crit.values())
     pct = lambda a, b: round(100 * a / b, 1) if b else None  # noqa: E731
@@ -178,7 +190,8 @@ def evaluate(results: list[dict], sc) -> dict:
         "criterion_agreement_pct": pct(total_agree, total_n),
         "criterion_labels": total_n,
         "critical_failures_caught": f"{critical_caught}/{critical_expected}",
-        "false_auto_fails": false_autofail,
+        "false_auto_fails": len(false_autofail_cases),
+        "false_auto_fail_cases": false_autofail_cases,
         "required_flags_raised": f"{flag_hit}/{flag_req}",
         "forbidden_flags_raised": f"{flag_false}/{flag_forb}",
         "resolution_accuracy_pct": pct(res_ok, res_n),
@@ -187,7 +200,7 @@ def evaluate(results: list[dict], sc) -> dict:
         "evidence_verbatim_pct": pct(quotes - not_verbatim, quotes),
         "repaired_items": repaired_items,
         "wrong_answers_flagged_low_confidence": f"{low_conf_on_wrong}/{len(disagreements)}",
-        "avg_seconds_per_call": round(sum(r["seconds"] for r in results) / max(len(results), 1), 1),
+        "avg_seconds_per_call": round(sum(r["seconds"] for r in scored) / max(len(scored), 1), 1),
         "per_criterion": {
             cid: {"label": crit[cid].label, "critical": crit[cid].critical, "n": p["n"],
                   "agreement_pct": pct(p["agree"], p["n"]), "confusion": dict(p["confusion"])}
@@ -203,17 +216,20 @@ def markdown(summary: dict, provider_name: str, model: str) -> str:
     lines = [f"# Scoring evaluation: {provider_name} {model}", "",
              "| Metric | Result |", "|---|---|"]
     for key, label in [
-        ("cases", "Cases"), ("errors", "Provider errors"),
+        ("cases", "Cases"), ("errors", "Provider errors (left out of all other metrics)"),
         ("criterion_agreement_pct", "Criterion agreement with analyst (%)"),
         ("critical_failures_caught", "Critical failures caught"), ("false_auto_fails", "False auto-fails"),
         ("required_flags_raised", "Required flags raised"), ("forbidden_flags_raised", "Wrong flags raised"),
         ("resolution_accuracy_pct", "Resolution status accuracy (%)"),
         ("sentiment_accuracy_pct", "Sentiment accuracy (%)"),
         ("evidence_verbatim_pct", "Evidence quotes found verbatim (%)"), ("repaired_items", "Repaired answers"),
-        ("wrong_answers_flagged_low_confidence", "Wrong answers with low confidence (would go to review)"),
+        ("wrong_answers_flagged_low_confidence", "Wrong answers below the review confidence threshold"),
         ("avg_seconds_per_call", "Average seconds per call"),
     ]:
-        lines.append(f"| {label} | {s[key]} |")
+        value = s[key]
+        if key == "false_auto_fails" and s.get("false_auto_fail_cases"):
+            value = f"{value} ({', '.join(s['false_auto_fail_cases'])})"
+        lines.append(f"| {label} | {value} |")
     lines += ["", "## Per criterion (weakest first)", "", "| Criterion | Labels | Agreement | Mistakes |",
               "|---|---|---|---|"]
     for p in s["per_criterion"].values():
@@ -223,7 +239,8 @@ def markdown(summary: dict, provider_name: str, model: str) -> str:
     lines += ["", "## Per case", "", "| Case | Agreement | Score | Auto-fail (expected) | Flags | Resolution | s |",
               "|---|---|---|---|---|---|---|"]
     for r in s["per_case"]:
-        af = f"{'yes' if r['auto_fail'] else 'no'} ({'yes' if r['expected_auto_fail'] else 'no'})"
+        af = "-" if r["expected_auto_fail"] is None else \
+            f"{'yes' if r['auto_fail'] else 'no'} ({'yes' if r['expected_auto_fail'] else 'no'})"
         lines.append(f"| {r['case']} | {r['agreement']} | {r['score']} | {af} | {', '.join(r['flags']) or '-'} "
                      f"| {r['resolution']} | {r['seconds']} |" + (f" ERROR {r['error']}" if r["error"] else ""))
     lines += ["", "## Disagreements", ""]

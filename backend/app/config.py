@@ -99,7 +99,7 @@ class Settings(BaseSettings):
 
     # Review routing defaults (overridable in app_settings)
     review_score_threshold: float = 80.0
-    review_confidence_threshold: float = 0.6
+    review_confidence_threshold: float = 0.7  # items below this go to review; 0.7 from the Claude eval (docs/scoring-eval-claude.md)
     review_on_flags: bool = True
     review_on_auto_fail: bool = True
 

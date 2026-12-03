@@ -3,7 +3,8 @@
 The model's JSON is never trusted: every scorecard criterion must end up with a
 valid answer, a confidence in [0, 1] and an evidence reference that really
 exists in the transcript. Every repair is logged, and repaired items get zero
-confidence so the call is routed to a human.
+confidence so the call is routed to a human. A critical criterion the model did not
+really answer never auto-fails the call on its own; a human decides.
 """
 
 from __future__ import annotations
@@ -105,6 +106,17 @@ def _enum(raw: Any, allowed: list[str], default: str) -> str:
     return v if v in allowed else default
 
 
+def _not_evaluated(c, pos: int, log: list[str], why: str) -> ItemResult:
+    """The model gave no usable answer. A critical criterion must not auto-fail the call on
+    that alone, so it is left out of the score ('na'); other criteria count as 'no'. Either
+    way the item is marked repaired with zero confidence, which sends the call to review."""
+    if c.critical:
+        log.append(f"{c.id}: {why}; not scored (critical), sent to human review.")
+        return ItemResult(c.id, pos, "na", None, None, "Not evaluated by the model; needs human review.", 0.0, True)
+    log.append(f"{c.id}: {why}; set to 'no' for human review.")
+    return ItemResult(c.id, pos, "no", None, None, "Not evaluated by the model.", 0.0, True)
+
+
 def validate_and_repair(raw: dict[str, Any] | None, sc: ScorecardDefinition, segments: list[dict]
                         ) -> ValidatedEvaluation:
     raw = raw if isinstance(raw, dict) else {}
@@ -137,8 +149,7 @@ def validate_and_repair(raw: dict[str, Any] | None, sc: ScorecardDefinition, seg
     for pos, c in enumerate(sc.criteria):
         it = by_id.get(c.id)
         if it is None:
-            log.append(f"{c.id}: missing from model output; set to 'no' for human review.")
-            items.append(ItemResult(c.id, pos, "no", None, None, "Not evaluated by the model.", 0.0, True))
+            items.append(_not_evaluated(c, pos, log, "missing from model output"))
             continue
         repaired = False
         ans = _answer(it.get("answer"))
@@ -181,6 +192,10 @@ def validate_and_repair(raw: dict[str, Any] | None, sc: ScorecardDefinition, seg
                 if seg_idx is None and found is not None and sim >= 0.5:
                     seg_idx = found
         reasoning = str(it.get("reasoning") or "").strip()[:2000]
+        if c.critical and ans == "no" and not quote and conf < 0.1:
+            # A critical failure with no evidence and no confidence is a placeholder, not a finding.
+            items.append(_not_evaluated(c, pos, log, "critical 'no' without evidence or confidence"))
+            continue
         if repaired:
             conf = 0.0
         items.append(ItemResult(c.id, pos, ans, quote[:2000] if quote else None, seg_idx, reasoning, round(conf, 3),

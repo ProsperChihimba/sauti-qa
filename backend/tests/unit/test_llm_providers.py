@@ -62,6 +62,29 @@ def test_openai_compat_falls_back_through_json_modes(monkeypatch):
 
     monkeypatch.setattr(p.client.chat.completions, "create", create)
     assert p.evaluate(load_seed(), SEGS) == {"ok": 1}
-    assert calls == ["json_schema", "json_object"]
+    assert calls == ["json_schema", "json_object", "json_object"]  # 3rd: one retry, the reply had no criteria
     p.evaluate(load_seed(), SEGS)
     assert calls[-1] == "json_object"  # remembered
+
+
+def test_schema_limits_criterion_ids_to_the_scorecard(monkeypatch):
+    msg = NS(stop_reason="end_turn", stop_details=None, content=[NS(type="text", text='{"criteria": []}')])
+    p, seen = _anthropic(monkeypatch, msg)
+    p.evaluate(load_seed(), SEGS)
+    item = seen["output_config"]["format"]["schema"]["properties"]["criteria"]["items"]
+    assert item["properties"]["criterion_id"]["enum"] == [c.id for c in load_seed().criteria]
+
+
+def test_incomplete_output_is_retried_once_and_the_more_complete_answer_kept(monkeypatch):
+    sc = load_seed()
+    full = {"criteria": [{"criterion_id": c.id} for c in sc.criteria]}
+    partial = {"criteria": [{"criterion_id": sc.criteria[0].id}]}
+    replies = [partial, full]
+    p = AnthropicProvider("claude-sonnet-5-5")
+    monkeypatch.setattr(p, "complete_json", lambda *a, **k: replies.pop(0))
+    assert p.evaluate(sc, SEGS) == full and replies == []
+
+    replies = [partial, {"criteria": []}]
+    assert p.evaluate(sc, SEGS) == partial  # the retry was worse: keep the first answer
+    replies = [full, partial]
+    assert p.evaluate(sc, SEGS) == full and replies == [partial]  # complete: no retry

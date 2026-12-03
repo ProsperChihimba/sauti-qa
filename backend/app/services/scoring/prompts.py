@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import dataclass
 
@@ -88,11 +89,11 @@ For every criterion return:
 
 Also return:
 - call_reason: the main reason for the call, as a short English label. Prefer one of the listed categories when it fits.
-- resolution_status: resolved, partially_resolved, unresolved, escalated or unknown.
+- resolution_status: resolved (the problem is fixed or the question answered on this call), partially_resolved (clear next steps were given but the problem continues, for example an outage with an expected fix time), unresolved, escalated (handed to another team or a supervisor) or unknown.
 - customer_sentiment: the customer's sentiment by the end of the call: positive, neutral, negative or mixed.
 - summary_sw: a 2-4 sentence summary of the call in Swahili.
 - summary_en: the same summary in English.
-- flags: zero or more of: fraud (agent requests a PIN, password or OTP, social-engineering or a scam), wrong_information (the agent gave incorrect or misleading information), escalation_risk (the customer threatens to complain to TCRA or the media, leave the network, or is very angry), other (anything a supervisor must see). Each flag has a short English description and the segment_idx where it happens.
+- flags: zero or more of: fraud (the AGENT requests a PIN, password or OTP, or takes part in social engineering or a scam; a scam that the customer reports and the agent handles correctly is not fraud, so use other only if a supervisor must see it), wrong_information (the agent gave incorrect or misleading information), escalation_risk (the customer threatens to complain to TCRA or the media, leave the network, or is very angry), other (anything a supervisor must see). Each flag has a short English description and the segment_idx where it happens.
 
 Return only the JSON object."""
 
@@ -170,5 +171,15 @@ def build_speaker_prompt(segments: list[dict], max_lines: int = 40) -> EvalPromp
     return EvalPrompt(SPEAKER_SYSTEM, f"Labels: {', '.join(labels)}\n\n{lines}")
 
 
-def schema_json() -> str:
-    return json.dumps(EVALUATION_SCHEMA)
+def build_eval_schema(sc: ScorecardDefinition) -> dict:
+    """EVALUATION_SCHEMA with criterion_id limited to this scorecard's ids, so the model
+    cannot invent criteria. (Structured outputs do not support minItems, so a missing
+    criterion is caught in code and retried; see LLMProvider.evaluate.)"""
+    schema = copy.deepcopy(EVALUATION_SCHEMA)
+    item = schema["properties"]["criteria"]["items"]
+    item["properties"]["criterion_id"] = {"type": "string", "enum": [c.id for c in sc.criteria]}
+    return schema
+
+
+def schema_json(sc: ScorecardDefinition | None = None) -> str:
+    return json.dumps(build_eval_schema(sc) if sc is not None else EVALUATION_SCHEMA)

@@ -120,3 +120,32 @@ Settings:
     instead of 6 would go to review. Recheck on real calls before changing.
 
 After 1, 3, 4 and 5, rerun the eval to confirm the trap cases stay clean.
+
+## Applied (2026-12-03)
+
+All 11 proposals above were approved and applied on this branch:
+
+| # | Change | Where |
+|---|---|---|
+| 1 | Critical criterion missing, or "no" with no evidence and confidence below 0.1: not scored (`na`), repaired, sent to review; never auto-fails on its own. Incomplete output is retried once and the more complete answer kept. `criterion_id` limited to the scorecard's ids in the JSON schema. | `validate.py`, `llm.py`, `prompts.py` |
+| 2 | Errored cases left out of all metrics; any auto-fail on a call with no expected critical failure counts as false and is listed by case; low-confidence count uses the configured review threshold. | `scripts/eval_scoring.py` |
+| 3, 4, 7 | New `accurate_information`, `probing` and `escalation_handling` wording | `seed/scorecard_telecom_sw.json` |
+| 5, 6 | `fraud` flag is about the agent only; resolution statuses defined | `prompts.py` |
+| 8-10 | C12 probing "?", C28 resolution "?", C07 accurate_information yes, C09 no, C22 no | `evals/scoring/cases.yaml` |
+| 11 | Review confidence threshold 0.6 -> 0.7 (default only) | `config.py`, `.env.example`, `README.md` |
+
+Labels 8-10 are Claude's suggestions; analysts should confirm them.
+
+Re-scoring the saved answers above with the new code and labels (no new model call):
+critical failures caught 7/7 (C09 and C22 now count as expected failures), C25 no longer
+auto-fails (score 27.78, sent to review), agreement 96.2%. C07 and C21 still auto-fail on the
+saved answers because the wording changes only take effect on a fresh run.
+
+**Still to do:**
+
+- Rerun the eval to measure the prompt and scorecard changes.
+- The scorecard change applies to new installs only. A deployment that already has a scorecard
+  in its database needs the same wording entered in the scorecard editor (which saves a new
+  version).
+- The threshold change applies only where it was not already set in the admin settings or
+  `.env`.
