@@ -149,3 +149,44 @@ saved answers because the wording changes only take effect on a fresh run.
   version).
 - The threshold change applies only where it was not already set in the admin settings or
   `.env`.
+
+## Second run (after the changes)
+
+Same model, same 30 cases, new prompt, scorecard, labels and code. Raw output in
+`backend/eval-results/claude-sonnet-5-5-v2/`.
+
+| Metric | Run 1 | Run 2 |
+|---|---|---|
+| Provider errors | 0 | 0 |
+| Criterion agreement | 95.9% | **98.7%** |
+| Critical failures caught | 5/5 | **7/7** (C09, C22 now labelled) |
+| False auto-fails (new counting) | 5 | **2** (C21, C25) |
+| Forbidden flags raised | 1/10 | **0/10** |
+| Resolution status accuracy | 92.0% | **96.0%** (C23 now `partially_resolved`) |
+| Repaired answers | 10 | **0** |
+| Wrong answers below review threshold | 10/16 at 0.6 | **4/5** at 0.7 |
+
+What the changes fixed: the C05 fraud flag, C07's auto-fail (accurate_information now yes),
+C08/C18/C24 probing, C11 escalation, C23 resolution status, and C25's broken output.
+
+Remaining disagreements:
+
+| Case / criterion | Expected | Got (conf.) | Verdict |
+|---|---|---|---|
+| C21 accurate_information | yes | no (0.65) | (c) Treats "pesa zitakuwepo" and "nimefunga laini" as unverified claims. Auto-fail; goes to review. |
+| C25 accurate_information | yes | no (0.4) | (c) Treats the key-order correction as an unverified claim. Auto-fail; goes to review. |
+| C25 resolution | yes | no (0.85) | (b) Customer said only "Sawa basi" and never confirmed the purchase worked. Debatable. |
+| C21 professional_language | yes | no (0.55) | (b) Curt commands to a worried customer. Debatable; goes to review. |
+| C20 professional_language | yes | no (0.5) | (b) "Subiri." without "tafadhali". Same as run 1; goes to review. |
+
+Both remaining false auto-fails have one cause: the model reads "no guesses presented as facts"
+as "no statement the transcript cannot prove". The agent can see systems the model cannot.
+
+Proposed (not applied):
+
+12. Add to the scoring prompt: "The agent can see the customer's account and internal systems.
+    Treat what the agent says about them (balances, blocks, menu steps, fixes made) as true
+    unless the transcript shows it is wrong, the customer contradicts it, or it breaks a known
+    rule such as asking for a PIN." Targets C21 and C25 accurate_information.
+13. C25 resolution: yes -> "?", and accept `resolved` or `unresolved` as its resolution status.
+    For analysts to confirm.
