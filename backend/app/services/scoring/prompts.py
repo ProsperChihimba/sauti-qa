@@ -73,6 +73,7 @@ EVAL_SYSTEM = """You are a senior quality-assurance analyst for a Tanzanian tele
 
 How to judge:
 - Judge only the AGENT. The customer's words, mood or mistakes never count against the agent.
+- The agent can see the customer's account and internal systems; you cannot. Treat what the agent says about them (balances, blocks, menu steps, fixes made) as true unless the transcript shows it is wrong, the customer contradicts it, or it breaks a known rule such as asking for a PIN.
 - The transcript was produced automatically by speech recognition from noisy 8 kHz phone audio. It contains transcription errors: wrong or missing words, odd spellings, merged sentences and sometimes wrong speaker labels. Do not penalise the agent for transcription errors. Judge what the agent most plausibly said and did.
 - Personal data was replaced by tags such as [PHONE], [NIDA], [ACCOUNT], [CARD], [NUMBER], [PIN], [EMAIL]. Treat them as the information that was spoken; never penalise the agent for them. A [PIN] tag inside a request made by the agent still means the agent asked for a PIN.
 - When the audio text is unclear, ambiguous or too short to judge a criterion, give your best answer and lower the confidence. Do not guess with high confidence.

@@ -190,3 +190,7 @@ Proposed (not applied):
     rule such as asking for a PIN." Targets C21 and C25 accurate_information.
 13. C25 resolution: yes -> "?", and accept `resolved` or `unresolved` as its resolution status.
     For analysts to confirm.
+
+Applied (2026-12-03): #12 in `prompts.py` (judging rules) and #13 in `cases.yaml`. Watch the
+next run's critical-failure count: the new rule must not make the model trust the agent on the
+real wrong-information cases (C09, C11, C12, C22).

@@ -501,7 +501,8 @@ cases:
     expected:
       empathy: no
       professional_language: no
-    resolution: [resolved]
+      resolution: "?"  # customer only says "Sawa basi"; never confirms the purchase worked
+    resolution: [resolved, unresolved]
     sentiment: [negative, neutral]
 
   - id: C26-verification-with-nida-tags
