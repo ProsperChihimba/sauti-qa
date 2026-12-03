@@ -194,3 +194,31 @@ Proposed (not applied):
 Applied (2026-12-03): #12 in `prompts.py` (judging rules) and #13 in `cases.yaml`. Watch the
 next run's critical-failure count: the new rule must not make the model trust the agent on the
 real wrong-information cases (C09, C11, C12, C22).
+
+## Third run (after #12 and #13)
+
+Raw output in `backend/eval-results/claude-sonnet-5-5-v3/`.
+
+| Metric | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Criterion agreement | 95.9% | 98.7% | **99.7%** |
+| Critical failures caught | 5/5 | 7/7 | **7/7** |
+| False auto-fails | 5 | 2 | **0** |
+| Forbidden flags raised | 1/10 | 0/10 | **0/10** |
+| Resolution status accuracy | 92.0% | 96.0% | **96.0%** |
+| Repaired answers | 10 | 0 | **0** |
+| Disagreements (below review threshold) | 16 (10) | 5 (4) | **1 (1)** |
+
+- The trust-the-agent rule did not weaken the wrong-information cases: accurate_information is
+  "no" on C11 (0.85), C12 (0.93), C22 (0.8) and C09 (0.6).
+- Only disagreement: C20 professional_language ("Subiri."), confidence 0.6, so the call goes to
+  review. Debatable label; left as is.
+- Only resolution status miss: C25 `partially_resolved` (accepted: resolved or unresolved).
+
+**Borderline answers.** C09 accurate_information (no, 0.6), C21 and C25 accurate_information
+(yes, 0.6) sit right at the edge. Another run could flip them, so the run-3 numbers are best
+case. All three are below 0.7, so those calls go to review either way.
+
+**Caveat.** The prompt and labels were tuned on these same 30 synthetic calls, so they now
+flatter the model. The real acceptance test is a set of reviewed pilot calls (see
+`backend/evals/scoring/README.md`, "Add real calls"), kept out of public repositories.
