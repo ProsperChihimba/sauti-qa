@@ -42,7 +42,7 @@
     },
     {
       "id": "probing", "section": "Needs analysis", "label": "Asks relevant questions",
-      "description": "Agent asks the questions needed to understand the problem before acting.",
+      "description": "Agent asks the questions needed to understand the problem before acting. Asking identity questions and checking the account counts when the account shows the cause and the agent confirms it with the customer.",
       "examples": ["Naomba namba uliyotuma kwayo", "tatizo lilianza lini", "muda wa muamala", "Naomba majina yako kamili na namba"],
       "weight": 8, "critical": false, "allow_na": false
     },
@@ -54,7 +54,7 @@
     },
     {
       "id": "accurate_information", "section": "Resolution", "label": "Gives correct, confident information",
-      "description": "Information given is correct and complete; the agent does not guess, mislead or make promises that cannot be kept. Wrong information is a critical breach.",
+      "description": "Information the agent gives is correct: no false statements, no guesses presented as facts, and no promises that cannot be kept. Wrong information is a critical breach. Missing detail, unhelpfulness or rudeness are judged under resolution, probing or professional_language, not here.",
       "examples": [],
       "negative_examples": ["sijui, labda", "Aah sijui", "utapokea zawadi yako baadaye"],
       "weight": 12, "critical": true, "allow_na": false
@@ -81,10 +81,10 @@
     },
     {
       "id": "escalation_handling", "section": "Resolution", "label": "Handles escalation requests correctly",
-      "description": "When the customer asks for a supervisor or the issue needs escalation, the agent escalates or explains the process.",
+      "description": "When the customer asks for a supervisor, or the agent says they cannot handle the issue, the agent escalates or explains the process.",
       "examples": ["Nitakuunganisha na supervisor", "nakuunganisha sasa", "nitapeleka kwa idara husika"],
       "weight": 5, "critical": false, "allow_na": true,
-      "na_guidance": "N/A when no escalation was requested or needed."
+      "na_guidance": "N/A unless the customer asks for a supervisor or the agent says they cannot handle the issue."
     },
     {
       "id": "further_assistance", "section": "Closing", "label": "Offers further assistance",

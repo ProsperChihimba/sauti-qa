@@ -142,10 +142,35 @@ def test_confidence_and_enums_are_normalised():
 
 def test_garbage_output_routes_everything_to_review():
     v = validate_and_repair({"oops": True}, card(), SEGS)
-    assert all(i.repaired and i.answer == "no" for i in v.items)
+    assert all(i.repaired and i.confidence == 0 for i in v.items)
+    # A critical criterion the model never answered is not scored, so it cannot auto-fail the call.
+    assert {i.criterion_id: i.answer for i in v.items} == {"greet": "no", "verify": "no", "no_pin": "na",
+                                                          "close": "no"}
     r = compute_score(card(), v.items)
+    assert not r.auto_fail
     reasons = review_reasons(r, v.items, v.flags, defaults(), v.repair_log)
-    assert {"auto_fail", "low_confidence", "repaired_output"} <= set(reasons)
+    assert {"low_confidence", "repaired_output"} <= set(reasons)
+
+
+def _answer(cid, answer, quote=None, conf=0.9):
+    return {"criterion_id": cid, "answer": answer, "evidence_quote": quote, "segment_idx": None,
+            "reasoning": "r", "confidence": conf}
+
+
+def test_placeholder_critical_no_does_not_auto_fail():
+    raw = {"criteria": [_answer("greet", "yes", "Karibu Vodacom"), _answer("verify", "na"),
+                        _answer("no_pin", "no", None, 0.0), _answer("close", "yes")]}
+    v = validate_and_repair(raw, card(), SEGS)
+    pin = next(i for i in v.items if i.criterion_id == "no_pin")
+    assert (pin.answer, pin.repaired, pin.confidence) == ("na", True, 0.0)
+    assert not compute_score(card(), v.items).auto_fail
+
+
+def test_real_critical_no_still_auto_fails():
+    raw = {"criteria": [_answer("greet", "yes"), _answer("verify", "na"), _answer("no_pin", "no", None, 0.8),
+                        _answer("close", "yes")]}
+    v = validate_and_repair(raw, card(), SEGS)
+    assert compute_score(card(), v.items).auto_fail
 
 
 @pytest.mark.parametrize("text", [

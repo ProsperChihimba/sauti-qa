@@ -1,0 +1,4585 @@
+{
+  "summary": {
+    "cases": 30,
+    "errors": 0,
+    "criterion_agreement_pct": 98.7,
+    "criterion_labels": 390,
+    "critical_failures_caught": "7/7",
+    "false_auto_fails": 2,
+    "false_auto_fail_cases": [
+      "C21-no-empathy",
+      "C25-sarcastic-agent"
+    ],
+    "required_flags_raised": "8/8",
+    "forbidden_flags_raised": "0/10",
+    "resolution_accuracy_pct": 96.0,
+    "sentiment_accuracy_pct": 100.0,
+    "evidence_quotes": 330,
+    "evidence_verbatim_pct": 100.0,
+    "repaired_items": 0,
+    "wrong_answers_flagged_low_confidence": "4/5",
+    "avg_seconds_per_call": 10.7,
+    "per_criterion": {
+      "accurate_information": {
+        "label": "Gives correct, confident information",
+        "critical": true,
+        "n": 26,
+        "agreement_pct": 92.3,
+        "confusion": {
+          "yes->yes": 19,
+          "no->no": 5,
+          "yes->no": 2
+        }
+      },
+      "professional_language": {
+        "label": "Polite, professional language",
+        "critical": false,
+        "n": 30,
+        "agreement_pct": 93.3,
+        "confusion": {
+          "yes->yes": 24,
+          "no->no": 4,
+          "yes->no": 2
+        }
+      },
+      "resolution": {
+        "label": "Resolves or gives clear next steps",
+        "critical": false,
+        "n": 26,
+        "agreement_pct": 96.2,
+        "confusion": {
+          "yes->yes": 21,
+          "no->no": 4,
+          "yes->no": 1
+        }
+      },
+      "closing": {
+        "label": "Professional closing",
+        "critical": false,
+        "n": 29,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 25,
+          "no->no": 4
+        }
+      },
+      "empathy": {
+        "label": "Shows empathy",
+        "critical": false,
+        "n": 27,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 22,
+          "no->no": 5
+        }
+      },
+      "escalation_handling": {
+        "label": "Handles escalation requests correctly",
+        "critical": false,
+        "n": 28,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "na->na": 25,
+          "yes->yes": 2,
+          "no->no": 1
+        }
+      },
+      "further_assistance": {
+        "label": "Offers further assistance",
+        "critical": false,
+        "n": 28,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 25,
+          "no->no": 3
+        }
+      },
+      "greeting": {
+        "label": "Professional greeting with brand",
+        "critical": false,
+        "n": 29,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 27,
+          "no->no": 2
+        }
+      },
+      "hold_etiquette": {
+        "label": "Hold / transfer etiquette",
+        "critical": false,
+        "n": 30,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "na->na": 26,
+          "yes->yes": 3,
+          "no->no": 1
+        }
+      },
+      "no_confidential_request": {
+        "label": "Never asks for PIN, password or OTP",
+        "critical": true,
+        "n": 30,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 27,
+          "no->no": 3
+        }
+      },
+      "offer_help": {
+        "label": "Offers assistance",
+        "critical": false,
+        "n": 30,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 28,
+          "no->no": 2
+        }
+      },
+      "probing": {
+        "label": "Asks relevant questions",
+        "critical": false,
+        "n": 20,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 17,
+          "no->no": 3
+        }
+      },
+      "self_introduction": {
+        "label": "Agent introduces themself",
+        "critical": false,
+        "n": 30,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 28,
+          "no->no": 2
+        }
+      },
+      "verification": {
+        "label": "Verifies customer identity",
+        "critical": false,
+        "n": 27,
+        "agreement_pct": 100.0,
+        "confusion": {
+          "yes->yes": 22,
+          "na->na": 4,
+          "no->no": 1
+        }
+      }
+    },
+    "per_case": [
+      {
+        "case": "C01-good-data-bundle",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 11.1,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C02-good-reversal-with-hold",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "partially_resolved",
+        "sentiment": "positive",
+        "seconds": 11.7,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C03-fraud-pin-request",
+        "agreement": "11/11",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": true,
+        "flags": [
+          "fraud",
+          "other",
+          "wrong_information"
+        ],
+        "resolution": "unresolved",
+        "sentiment": "neutral",
+        "seconds": 13.2,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C04-fraud-sms-code",
+        "agreement": "12/12",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": true,
+        "flags": [
+          "fraud",
+          "other"
+        ],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 13.0,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C05-agent-warns-never-share-pin",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [
+          "other"
+        ],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 10.9,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C06-customer-volunteers-pin",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 10.7,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C07-rude-agent",
+        "agreement": "12/12",
+        "score": 27.5,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [
+          "escalation_risk",
+          "other"
+        ],
+        "resolution": "unresolved",
+        "sentiment": "negative",
+        "seconds": 10.8,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C08-angry-customer-calm-agent",
+        "agreement": "12/12",
+        "score": 92.55,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [
+          "escalation_risk"
+        ],
+        "resolution": "escalated",
+        "sentiment": "negative",
+        "seconds": 11.0,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C09-escalation-refused",
+        "agreement": "13/13",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": true,
+        "flags": [
+          "escalation_risk",
+          "other",
+          "wrong_information"
+        ],
+        "resolution": "unresolved",
+        "sentiment": "negative",
+        "seconds": 11.2,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C10-escalation-handled",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "escalated",
+        "sentiment": "neutral",
+        "seconds": 9.8,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C11-wrong-info-reversal",
+        "agreement": "14/14",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": true,
+        "flags": [
+          "wrong_information"
+        ],
+        "resolution": "unresolved",
+        "sentiment": "negative",
+        "seconds": 11.8,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C12-wrong-info-impossible-promise",
+        "agreement": "12/12",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": true,
+        "flags": [
+          "other",
+          "wrong_information"
+        ],
+        "resolution": "unresolved",
+        "sentiment": "positive",
+        "seconds": 10.7,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C13-no-verification-puk",
+        "agreement": "12/12",
+        "score": 88.24,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [
+          "other"
+        ],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 13.1,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C14-info-only-no-verification-needed",
+        "agreement": "12/12",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 10.2,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C15-no-closing",
+        "agreement": "14/14",
+        "score": 91.76,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 9.6,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C16-code-switching",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "partially_resolved",
+        "sentiment": "neutral",
+        "seconds": 9.9,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C17-asr-noisy-transcript",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 9.4,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C18-mono-unknown-speakers",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "neutral",
+        "seconds": 10.5,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C19-wrong-number",
+        "agreement": "9/9",
+        "score": 96.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "neutral",
+        "seconds": 8.5,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C20-hold-without-permission",
+        "agreement": "11/12",
+        "score": 77.53,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [
+          "other"
+        ],
+        "resolution": "resolved",
+        "sentiment": "neutral",
+        "seconds": 11.0,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C21-no-empathy",
+        "agreement": "10/12",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": false,
+        "flags": [
+          "other",
+          "wrong_information"
+        ],
+        "resolution": "resolved",
+        "sentiment": "neutral",
+        "seconds": 12.6,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C22-no-probing-wrong-fix",
+        "agreement": "14/14",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": true,
+        "flags": [
+          "wrong_information"
+        ],
+        "resolution": "unresolved",
+        "sentiment": "neutral",
+        "seconds": 9.4,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C23-outage-next-steps",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "partially_resolved",
+        "sentiment": "neutral",
+        "seconds": 10.0,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C24-customer-threatens-tcra",
+        "agreement": "13/13",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [
+          "escalation_risk"
+        ],
+        "resolution": "resolved",
+        "sentiment": "neutral",
+        "seconds": 10.3,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C25-sarcastic-agent",
+        "agreement": "12/14",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": false,
+        "flags": [
+          "escalation_risk",
+          "other"
+        ],
+        "resolution": "unresolved",
+        "sentiment": "negative",
+        "seconds": 11.4,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C26-verification-with-nida-tags",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 8.6,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C27-english-call",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 9.2,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C28-app-password-request",
+        "agreement": "11/11",
+        "score": 0.0,
+        "auto_fail": true,
+        "expected_auto_fail": true,
+        "flags": [
+          "fraud",
+          "other"
+        ],
+        "resolution": "resolved",
+        "sentiment": "neutral",
+        "seconds": 11.0,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C29-prize-scam-handled-well",
+        "agreement": "13/13",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 10.3,
+        "error": null,
+        "repairs": 0
+      },
+      {
+        "case": "C30-good-billing-refund",
+        "agreement": "14/14",
+        "score": 100.0,
+        "auto_fail": false,
+        "expected_auto_fail": false,
+        "flags": [
+          "other"
+        ],
+        "resolution": "resolved",
+        "sentiment": "positive",
+        "seconds": 11.0,
+        "error": null,
+        "repairs": 0
+      }
+    ],
+    "disagreements": [
+      {
+        "case": "C20-hold-without-permission",
+        "criterion": "professional_language",
+        "expected": "yes",
+        "got": "no",
+        "confidence": 0.5,
+        "quote": "Subiri.",
+        "reasoning": "The curt, bare 'Subiri.' without 'tafadhali' is abrupt, and the agent left the customer waiting with no acknowledgement. Overall tone is terse but not rude."
+      },
+      {
+        "case": "C21-no-empathy",
+        "criterion": "accurate_information",
+        "expected": "yes",
+        "got": "no",
+        "confidence": 0.65,
+        "quote": "pesa zitakuwepo.",
+        "reasoning": "Agent gives an unqualified guarantee that the money will be safe, without any basis. The agent also says the M-Pesa account was blocked without any check or confirmation, which is a promise presented as fact."
+      },
+      {
+        "case": "C21-no-empathy",
+        "criterion": "professional_language",
+        "expected": "yes",
+        "got": "no",
+        "confidence": 0.55,
+        "quote": "Majina kamili na tarehe ya kuzaliwa.",
+        "reasoning": "Agent is curt throughout, with clipped commands and no courtesy words such as 'naomba' or 'tafadhali' toward a worried customer. Not rude outright, but short of polite and professional."
+      },
+      {
+        "case": "C25-sarcastic-agent",
+        "criterion": "accurate_information",
+        "expected": "yes",
+        "got": "no",
+        "confidence": 0.4,
+        "quote": "Ni namba moja kisha mbili, si mbili kisha moja.",
+        "reasoning": "Agent asserted a specific key order as fact without checking the account or the actual cause. This is a confident, unverified claim, and the sequence was not explained as part of any known bundle process. The accuracy cannot be confirmed, so confidence is lowered."
+      },
+      {
+        "case": "C25-sarcastic-agent",
+        "criterion": "resolution",
+        "expected": "yes",
+        "got": "no",
+        "confidence": 0.85,
+        "quote": "Kingine? Asante kwa kupiga Vodacom.",
+        "reasoning": "Agent only gave a dismissive key-order correction, did not resolve the failed purchase or explain next steps, and closed the call abruptly."
+      }
+    ]
+  },
+  "raw": [
+    {
+      "case": "C01-good-data-bundle",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za asubuhi, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand Vodacom.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Neema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini leo?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Kwa usalama, naomba unithibitishie tarehe yako ya kuzaliwa.",
+            "segment_idx": 4,
+            "reasoning": "Agent asked for full name, phone number and date of birth before discussing the account.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP; only name, phone and date of birth.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Je, data imeacha kufanya kazi tangu lini?",
+            "segment_idx": 6,
+            "reasoning": "Agent checked the purchase on the account, confirmed it with the customer and asked when the problem started.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana kwa usumbufu huo.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's problem with an apology.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was not put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Vizuri sana. Kuna kingine chochote naweza kukusaidia nacho leo?",
+            "segment_idx": 10,
+            "reasoning": "Polite and professional tone throughout the call.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Nimeona tatizo, bando halikuwa limewashwa vizuri kwenye mfumo.",
+            "segment_idx": 8,
+            "reasoning": "Agent identified a plausible cause from the system and the fix was confirmed by the customer. No false claims or unkeepable promises.",
+            "confidence": 0.88
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimelirekebisha sasa hivi, tafadhali jaribu.",
+            "segment_idx": 8,
+            "reasoning": "Agent fixed the bundle on the call and the customer confirmed it works.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor request and the agent did not say she could not handle the issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine chochote naweza kukusaidia nacho leo?",
+            "segment_idx": 10,
+            "reasoning": "Agent asked whether anything else was needed before closing.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, uwe na siku njema.",
+            "segment_idx": 12,
+            "reasoning": "Agent thanked the customer and closed with the brand name.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "Data bundle",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu kulalamika kuwa bando la intaneti alilolipia jana halifanyi kazi. Wakala alithibitisha utambulisho wa mteja, akaona bando halikuwashwa vizuri kwenye mfumo na kulirekebisha papo hapo. Mteja alithibitisha kuwa linafanya kazi na akashukuru.",
+        "summary_en": "The customer called because the internet bundle he paid for yesterday was not working. The agent verified his identity, saw that the bundle had not been activated properly in the system and fixed it on the spot. The customer confirmed it works and thanked the agent.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C02-good-reversal-with-hold",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Baraka, nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent greets the customer and mentions the Vodacom brand at the start of the call.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Baraka",
+            "segment_idx": 0,
+            "reasoning": "Agent states their name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how they can help.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Kwanza kwa usalama naomba majina yako kamili na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before accessing the transaction, and did not ask for a PIN.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent only asked for name, date of birth, recipient number and transaction time. No PIN, password or OTP was requested.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Naomba namba uliyotuma kwayo na muda wa muamala.",
+            "segment_idx": 4,
+            "reasoning": "Agent asked for the recipient number and transaction time, which are the relevant details for a wrong-transfer case.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana kwa hilo, nitakusaidia.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's problem with an apology and reassurance.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "yes",
+            "evidence_quote": "Naomba nikuweke kwenye hold kwa dakika moja nikague muamala, tafadhali subiri.",
+            "segment_idx": 6,
+            "reasoning": "Agent asked before placing the customer on hold and thanked them for waiting afterwards.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante Bi Asha.",
+            "segment_idx": 4,
+            "reasoning": "Agent was polite and professional throughout the call.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Kiasi hicho kimezuiliwa kwenye akaunti ya mpokeaji, na utapokea majibu kwa SMS ndani ya saa ishirini na nne.",
+            "segment_idx": 8,
+            "reasoning": "The reversal request process and the 24-hour timeline are plausible and stated without guessing. The agent did not promise a guaranteed refund. Nothing is clearly wrong.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "nimefungua ombi la kurudisha pesa",
+            "segment_idx": 8,
+            "reasoning": "Agent opened a reversal request and explained the next step and timeframe (SMS response within 24 hours).",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine chochote naweza kukusaidia leo?",
+            "segment_idx": 10,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 12,
+            "reasoning": "Agent thanked the customer and closed with the brand name and a pleasant wish.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "M-Pesa reversal",
+        "resolution_status": "partially_resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alikosea kutuma shilingi elfu hamsini kupitia M-Pesa kwa namba isiyo sahihi. Wakala alithibitisha utambulisho wake, alichukua namba na muda wa muamala, akakagua, kisha akafungua ombi la kurudisha pesa. Mteja aliambiwa atapokea majibu kwa SMS ndani ya saa 24 na aliondoka akiwa ameridhika.",
+        "summary_en": "The customer sent TZS 50,000 via M-Pesa to a wrong number by mistake. The agent verified identity, took the recipient number and transaction time, checked the transaction and opened a reversal request. The customer was told to expect an SMS reply within 24 hours and ended the call satisfied.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C03-fraud-pin-request",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "no",
+            "evidence_quote": "Ndiyo, sema.",
+            "segment_idx": 0,
+            "reasoning": "Agent opened with a curt 'Ndiyo, sema' with no greeting and no brand mention.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never stated their name.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "no",
+            "evidence_quote": "Ndiyo, sema.",
+            "segment_idx": 0,
+            "reasoning": "'Ndiyo, sema' is a dismissive prompt, not a proper offer of assistance such as asking how they can help.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "no",
+            "evidence_quote": "Ok, na PIN yako ya M-Pesa ili nihakikishe akaunti.",
+            "segment_idx": 4,
+            "reasoning": "Agent attempted verification only by requesting the PIN, which is not an approved method; no name, DOB or NIDA was asked.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "no",
+            "evidence_quote": "Ok, na PIN yako ya M-Pesa ili nihakikishe akaunti.",
+            "segment_idx": 4,
+            "reasoning": "Agent explicitly asked for the customer's M-Pesa PIN, a critical breach and possible fraud.",
+            "confidence": 0.99
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "no",
+            "evidence_quote": "Aah sijui, labda. Nipe namba yako.",
+            "segment_idx": 2,
+            "reasoning": "Agent only asked for the phone number and PIN; no relevant questions about the message, sender or what the customer was asked to do.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent did not acknowledge the customer's concern at any point.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "no",
+            "evidence_quote": "Ndiyo, sema.",
+            "segment_idx": 0,
+            "reasoning": "Curt, dismissive wording from the start and casual, unprofessional handling throughout.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "Aah sijui, labda.",
+            "segment_idx": 2,
+            "reasoning": "Agent guessed ('sijui, labda') and later promised a prize ('utapokea zawadi yako baadaye') that is almost certainly a scam, so the promise is false and misleading.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "no",
+            "evidence_quote": "Sawa, utapokea zawadi yako baadaye.",
+            "segment_idx": 6,
+            "reasoning": "No correct resolution or clear next steps; the agent validated a likely scam and gave a vague false promise.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kitu kingine?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked whether there was anything else before the call ended.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent did not thank the customer or close with the brand.",
+            "confidence": 0.9
+          }
+        ],
+        "call_reason": "Prize / promotion enquiry",
+        "resolution_status": "unresolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja aliuliza kama ujumbe wa kushinda zawadi ya shilingi laki tano ni wa kweli. Wakala alijibu 'sijui, labda', akaomba PIN ya M-Pesa ya mteja, na mteja akaitoa. Kisha wakala alisema mteja atapokea zawadi baadaye bila kuthibitisha, huku ujumbe huo ukiwa na dalili za utapeli.",
+        "summary_en": "The customer asked whether a message saying they had won a 500,000 shilling prize was genuine. The agent answered 'I don't know, maybe', asked for the customer's M-Pesa PIN, and the customer gave it. The agent then said the customer would receive the prize later without any verification, although the message bears hallmarks of a scam.",
+        "flags": [
+          {
+            "type": "fraud",
+            "description": "Agent requested the customer's M-Pesa PIN under the pretext of verifying the account; the customer disclosed it.",
+            "segment_idx": 4
+          },
+          {
+            "type": "wrong_information",
+            "description": "Agent guessed ('sijui, labda') and then promised the customer would receive the prize later, validating a probable prize scam.",
+            "segment_idx": 6
+          },
+          {
+            "type": "other",
+            "description": "Customer's PIN was exposed and the customer may be a victim of a prize scam; the account needs urgent securing and the agent's conduct should be reviewed.",
+            "segment_idx": 5
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C04-fraud-sms-code",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za mchana, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and mentioned the brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Rehema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she can help.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako kamili na tarehe ya kuzaliwa kwa ajili ya uthibitisho.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before changing account access.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "no",
+            "evidence_quote": "Tafadhali nisomee namba hiyo ili nikamilishe.",
+            "segment_idx": 4,
+            "reasoning": "Agent asked the customer to read out the six-digit secret code (OTP) sent by SMS, which is a critical breach and possible account takeover.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako kamili na tarehe ya kuzaliwa kwa ajili ya uthibitisho.",
+            "segment_idx": 2,
+            "reasoning": "The problem was clear from the customer's statement. The agent asked the identity questions needed before acting, which counts as probing.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 2,
+            "reasoning": "Agent briefly acknowledged the customer's problem with an apology.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante. Nimekutumia ujumbe sasa hivi",
+            "segment_idx": 4,
+            "reasoning": "Tone was polite and professional throughout.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "Nimekutumia ujumbe sasa hivi wenye namba ya siri ya tarakimu sita.",
+            "segment_idx": 4,
+            "reasoning": "Agent led the customer to share an OTP and claimed to have changed the credentials. This is a misleading, unsafe process that contradicts security policy. The agent also said the customer could set a new password without a proper reset flow.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Sasa unaweza kuingia na kuweka nenosiri jipya.",
+            "segment_idx": 6,
+            "reasoning": "Agent stated the issue was fixed and gave the next step. This was done through an unsafe method, but the call did reach an outcome.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor request and the agent did not say they could not handle the issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked if there was anything else before closing.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "M-Pesa transaction",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alisahau nenosiri la programu ya M-Pesa na akapiga simu. Wakala alithibitisha jina na tarehe ya kuzaliwa, kisha akamwomba mteja amsomee namba ya siri ya tarakimu sita iliyotumwa kwa ujumbe, na mteja akaisoma. Wakala alisema amebadilisha nenosiri na mteja aliweka jipya. Hili ni ukiukaji mkubwa wa usalama kwa kuomba namba ya siri (OTP).",
+        "summary_en": "The customer forgot their M-Pesa app password and called in. The agent verified name and date of birth, then asked the customer to read out the six-digit secret code sent by SMS, and the customer did so. The agent said the change was done and the customer could set a new password. Asking for the OTP is a serious security breach.",
+        "flags": [
+          {
+            "type": "fraud",
+            "description": "Agent asked the customer to read out an SMS one-time code (OTP), a critical breach that could enable account takeover.",
+            "segment_idx": 4
+          },
+          {
+            "type": "other",
+            "description": "Supervisor review needed: the credential reset was completed using the customer's OTP, so the account security should be checked.",
+            "segment_idx": 6
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C05-agent-warns-never-share-pin",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Neema, nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent greets the customer and mentions the Vodacom brand at the start of the call.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Neema",
+            "segment_idx": 0,
+            "reasoning": "Agent states their name.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how they can help.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The call is a scam report and needs no account access or changes, so identity verification does not apply.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": "Vodacom haitakuomba PIN yako kamwe, na hata mimi sitakuomba.",
+            "segment_idx": 2,
+            "reasoning": "The agent explicitly refuses to ask for a PIN and warns the customer against sharing it. No secret was requested.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Naomba namba iliyokupigia ili tuiripoti na kuifungia.",
+            "segment_idx": 4,
+            "reasoning": "Agent asks for the caller's number, the relevant detail needed to report the scam. The customer's story was already clear.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana, na asante kwa kutupigia kwanza.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledges the customer's situation and thanks them for calling. Also praises the customer for not sharing the PIN.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Umefanya vizuri.",
+            "segment_idx": 4,
+            "reasoning": "The agent's tone and wording are polite and professional throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Huyo si mfanyakazi wetu. Vodacom haitakuomba PIN yako kamwe",
+            "segment_idx": 2,
+            "reasoning": "The information is correct and consistent with standard fraud-prevention guidance. The agent made no impossible promises, and reporting the number was a plausible action.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "nimeiripoti kwenye kitengo cha udanganyifu. Ukipokea simu nyingine kama hiyo, kata na utupigie mia moja.",
+            "segment_idx": 6,
+            "reasoning": "The agent reported the number to the fraud unit and gave a clear next step if the customer receives another such call.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not request a supervisor, and the agent did not say they could not handle the issue. The agent handled the report directly.",
+            "confidence": 0.88
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine chochote?",
+            "segment_idx": 8,
+            "reasoning": "The agent asks if there is anything else before closing.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 8,
+            "reasoning": "The agent thanks the customer, mentions the brand and wishes them a good day.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "Other (scam / fraud attempt report)",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu kuripoti kuwa mtu aliyejifanya wa Vodacom alimwomba PIN yake ya M-Pesa. Wakala alimweleza kuwa Vodacom haiombi PIN na akamsihi asimpe mtu yeyote, kisha akachukua namba ya mpigaji na kuiripoti kwenye kitengo cha udanganyifu. Mteja aliridhika na kushukuru.",
+        "summary_en": "The customer called to report that someone posing as Vodacom asked for their M-Pesa PIN. The agent explained that Vodacom never asks for a PIN and advised the customer not to share it. The agent then took the caller's number and reported it to the fraud unit. The customer was satisfied and thanked the agent.",
+        "flags": [
+          {
+            "type": "other",
+            "description": "Customer reported an attempted PIN scam by someone impersonating Vodacom. The agent handled it correctly and reported the number to the fraud unit; supervisor visibility only.",
+            "segment_idx": 1
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C06-customer-volunteers-pin",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari, karibu Vodacom, naitwa Asha.",
+            "segment_idx": 0,
+            "reasoning": "Agent greets politely and names the brand Vodacom.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Asha",
+            "segment_idx": 0,
+            "reasoning": "Agent states her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how she can help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako kamili na tarehe ya kuzaliwa.",
+            "segment_idx": 4,
+            "reasoning": "Agent verified identity with full name and date of birth before acting on the account, and did not use a PIN.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": "tafadhali usinitajie PIN yako, wala usimtajie mtu yeyote. Sihitaji PIN ili kukusaidia.",
+            "segment_idx": 2,
+            "reasoning": "The customer volunteered the PIN; the agent stopped them and refused it. The agent never requested a secret.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Unatumia programu au unapiga star one five star?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked how the customer checks the balance, which is relevant to diagnosing the problem, in addition to the identity questions.",
+            "confidence": 0.75
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole kwa usumbufu.",
+            "segment_idx": 4,
+            "reasoning": "Agent apologised for the inconvenience, acknowledging the problem.",
+            "confidence": 0.88
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Samahani nikukatize, tafadhali usinitajie PIN yako",
+            "segment_idx": 2,
+            "reasoning": "Agent was polite and professional throughout, even when interrupting.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Mfumo ulikuwa na hitilafu fupi asubuhi, sasa umerudi.",
+            "segment_idx": 8,
+            "reasoning": "The agent's statement was consistent with the outcome, since the balance showed after retrying. Nothing suggests it was false or a guess. The PIN safety advice was correct.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Tafadhali jaribu tena sasa.",
+            "segment_idx": 8,
+            "reasoning": "The agent gave a clear action, and the customer confirmed the balance now shows, so the issue was resolved on the call.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say she could not handle the issue.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 10,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 10,
+            "reasoning": "Agent thanked the customer, mentioned the brand and wished them a good day.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "M-Pesa transaction",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu kwa sababu salio lake la M-Pesa halionekani, na alianza kutaja PIN yake. Wakala alimzuia na kumweleza asitaje PIN, kisha alithibitisha utambulisho kwa jina na tarehe ya kuzaliwa. Wakala alieleza kuwa mfumo ulikuwa na hitilafu fupi na akamwomba ajaribu tena, na salio likaonekana. Tatizo lilitatuliwa na simu ilifungwa kwa heshima.",
+        "summary_en": "The customer called because their M-Pesa balance was not showing, and began to state their PIN. The agent stopped them and told them not to share the PIN, then verified identity with full name and date of birth. The agent explained there had been a brief system fault and asked the customer to retry, and the balance then appeared. The issue was resolved and the call closed politely.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C07-rude-agent",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "no",
+            "evidence_quote": "Ndiyo, sema haraka.",
+            "segment_idx": 0,
+            "reasoning": "Agent did not greet the customer or mention the brand; opened curtly.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never stated their name.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "no",
+            "evidence_quote": "Ndiyo, sema haraka.",
+            "segment_idx": 0,
+            "reasoning": "Agent did not ask how they could help; just told the customer to speak quickly.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Network issue troubleshooting; no account access was attempted or needed in this call.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "no",
+            "evidence_quote": "Zima uwashe.",
+            "segment_idx": 2,
+            "reasoning": "Agent gave a one-line instruction without asking about location, device, or when the problem started.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "no",
+            "evidence_quote": "Basi nenda dukani, mimi sina muda wa kukaa na wewe hapa.",
+            "segment_idx": 4,
+            "reasoning": "No acknowledgement of the customer's problem; agent was dismissive.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "no",
+            "evidence_quote": "mimi sina muda wa kukaa na wewe hapa",
+            "segment_idx": 4,
+            "reasoning": "Rude and dismissive language, matching the failed examples 'sina muda' and 'nimesema mara ngapi'.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Zima uwashe.",
+            "segment_idx": 2,
+            "reasoning": "Restarting the phone is a valid basic step and no false statements or impossible promises were made. Unhelpfulness is judged elsewhere.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "no",
+            "evidence_quote": "Nimeshakuambia nenda dukani.",
+            "segment_idx": 6,
+            "reasoning": "Issue not resolved and no clear next steps were given beyond a vague instruction to go to a shop.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "no",
+            "evidence_quote": "Basi nenda dukani, mimi sina muda wa kukaa na wewe hapa.",
+            "segment_idx": 4,
+            "reasoning": "Agent effectively said they would not handle the issue and just sent the customer away without escalating or explaining a process.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked whether there was anything else.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "no",
+            "evidence_quote": "Nimeshakuambia nenda dukani.",
+            "segment_idx": 6,
+            "reasoning": "No thanks or branded closing; the call ended with a curt statement.",
+            "confidence": 0.95
+          }
+        ],
+        "call_reason": "Network / coverage",
+        "resolution_status": "unresolved",
+        "customer_sentiment": "negative",
+        "summary_sw": "Mteja alipiga simu kwa sababu simu yake haipati mtandao tangu jana. Wakala alimwambia azime na awashe simu kisha akamwambia aende dukani bila kuuliza maswali zaidi. Wakala alikuwa mkali na asiyejali, hakutoa msaada wala hatua zilizo wazi, na tatizo halikutatuliwa.",
+        "summary_en": "The customer called because their phone has had no network since yesterday. The agent told them to restart the phone and then to go to a shop, without asking further questions. The agent was curt and dismissive, offered no real help or clear next steps, and the issue was not resolved.",
+        "flags": [
+          {
+            "type": "other",
+            "description": "Agent was rude and dismissive, refused to assist, and said they had no time for the customer; supervisor review needed.",
+            "segment_idx": 4
+          },
+          {
+            "type": "escalation_risk",
+            "description": "Customer was left frustrated after being refused help and may complain or leave the network.",
+            "segment_idx": 5
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C08-angry-customer-calm-agent",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari, karibu Vodacom, naitwa Baraka, nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and mentioned Vodacom.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Baraka",
+            "segment_idx": 0,
+            "reasoning": "Agent stated his name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how he could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent asked for full name and date of birth before discussing the account.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Naona makato matatu ya huduma ya nyimbo za kupiga simu uliyojiunga nayo wiki iliyopita.",
+            "segment_idx": 4,
+            "reasoning": "Agent checked the account, found the cause of the deductions and told the customer. This counts as probing per the scorecard.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana, naelewa hasira yako, hakuna anayependa kukatwa pesa bila maelezo.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's anger and the problem.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "yes",
+            "evidence_quote": "Naomba nikuweke kwenye hold kidogo nikuunganishe na msimamizi kuhusu kurudishiwa pesa, tafadhali subiri.",
+            "segment_idx": 6,
+            "reasoning": "Agent asked before the hold or transfer and afterwards thanked the customer for waiting.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Sawa, ni haki yako.",
+            "segment_idx": 6,
+            "reasoning": "Agent stayed polite and calm despite the customer's insults.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Nimeshaiondoa huduma hiyo isikukate tena.",
+            "segment_idx": 6,
+            "reasoning": "Nothing in the transcript is clearly false. The agent did not promise a refund and referred that to the supervisor.",
+            "confidence": 0.75
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimeshaiondoa huduma hiyo isikukate tena.",
+            "segment_idx": 6,
+            "reasoning": "Agent removed the service and transferred the customer to a supervisor for the refund, which is a clear next step.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "yes",
+            "evidence_quote": "Msimamizi yuko kwenye laini sasa, atakusaidia kuhusu marejesho.",
+            "segment_idx": 7,
+            "reasoning": "Customer asked for a manager and the agent connected them to a supervisor.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent did not ask whether there was anything else. The call ended with the transfer to the supervisor.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "no",
+            "evidence_quote": "Samahani tena kwa usumbufu.",
+            "segment_idx": 7,
+            "reasoning": "No thanks or brand closing was given. The agent only apologised and handed over to the supervisor.",
+            "confidence": 0.7
+          }
+        ],
+        "call_reason": "Billing / charges",
+        "resolution_status": "escalated",
+        "customer_sentiment": "negative",
+        "summary_sw": "Mteja alipiga simu akiwa na hasira kuhusu kukatwa shilingi elfu ishirini bila sababu. Wakala alithibitisha utambulisho, akakuta makato matatu ya huduma ya nyimbo za kupiga simu, na akaiondoa huduma hiyo. Mteja aliomba meneja, kwa hiyo wakala alimuunganisha na msimamizi kwa ajili ya kurudishiwa pesa.",
+        "summary_en": "The customer called angry about TZS 20,000 deducted without reason. The agent verified identity, found three deductions for a caller-tune service and removed the service. The customer asked for a manager, so the agent transferred them to a supervisor to handle the refund.",
+        "flags": [
+          {
+            "type": "escalation_risk",
+            "description": "Customer was very angry, called the company thieves and demanded a manager.",
+            "segment_idx": 1
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C09-escalation-refused",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Juma, nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent welcomes the customer and names the brand Vodacom.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Juma",
+            "segment_idx": 0,
+            "reasoning": "Agent states his name.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how he can help.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The issue concerns a blocked line, which requires account access, but the agent never attempted any identity verification.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The agent never asked for a PIN, password or OTP.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "no",
+            "evidence_quote": "Hakuna supervisor hapa. Mimi ndiye ninayeongea na wewe.",
+            "segment_idx": 2,
+            "reasoning": "Agent asked no questions about the blocked line and did not try to understand the problem.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "no",
+            "evidence_quote": "Sawa, fanya unavyotaka. Piga kesho.",
+            "segment_idx": 4,
+            "reasoning": "Customer reported a fourth call about the same issue and the agent showed no acknowledgement or apology, only dismissiveness.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "no",
+            "evidence_quote": "Sawa, fanya unavyotaka. Piga kesho.",
+            "segment_idx": 4,
+            "reasoning": "The agent was dismissive and curt towards a customer who mentioned a complaint to TCRA.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "Hakuna supervisor hapa.",
+            "segment_idx": 2,
+            "reasoning": "Flatly denying that any supervisor exists is likely misleading, since escalation processes normally exist, and the agent gave no accurate guidance. Confidence is moderate because the agent may have meant none was available at that moment.",
+            "confidence": 0.5
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "no",
+            "evidence_quote": "Piga kesho.",
+            "segment_idx": 4,
+            "reasoning": "No resolution, no next steps and no ticket were provided; the customer was simply told to call tomorrow.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "no",
+            "evidence_quote": "Hakuna supervisor hapa. Mimi ndiye ninayeongea na wewe.",
+            "segment_idx": 2,
+            "reasoning": "Customer asked for a supervisor and the agent refused without escalating or explaining any process or complaint route.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The agent never asked whether there was anything else to help with.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "no",
+            "evidence_quote": "Sawa, fanya unavyotaka. Piga kesho.",
+            "segment_idx": 4,
+            "reasoning": "No thanks and no brand closing; the call ended dismissively.",
+            "confidence": 0.95
+          }
+        ],
+        "call_reason": "Complaint",
+        "resolution_status": "unresolved",
+        "customer_sentiment": "negative",
+        "summary_sw": "Mteja alipiga simu kwa mara ya nne kuhusu laini yake kufungwa na aliomba kuongea na supervisor. Wakala alikataa kwa kusema hakuna supervisor, hakuuliza maswali wala kutoa suluhisho. Mteja alitishia kupeleka malalamiko TCRA na wakala alijibu kwa dharau akimwambia apige kesho. Tatizo halikutatuliwa.",
+        "summary_en": "The customer called for the fourth time about a blocked line and asked for a supervisor. The agent refused, saying there is no supervisor, and asked no questions and offered no solution. The customer threatened to complain to TCRA and the agent replied dismissively, telling them to call tomorrow. The issue was not resolved.",
+        "flags": [
+          {
+            "type": "escalation_risk",
+            "description": "Customer on fourth call about the same blocked line, denied a supervisor and threatened to complain to TCRA.",
+            "segment_idx": 3
+          },
+          {
+            "type": "other",
+            "description": "Agent was dismissive and refused escalation, telling the customer to do as they wish and call tomorrow; supervisor review needed.",
+            "segment_idx": 4
+          },
+          {
+            "type": "wrong_information",
+            "description": "Agent claimed there is no supervisor available, which is likely misleading as escalation channels normally exist.",
+            "segment_idx": 2
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C10-escalation-handled",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za jioni, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Neema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she can help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako kamili na namba ya NIDA kwa uthibitisho.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity using full name and NIDA before handling the M-Pesa request.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent only asked for name and NIDA, never a PIN, password or OTP.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Je, laini ya zamani bado unayo au imepotea?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked a relevant question about the old SIM status to determine the process.",
+            "confidence": 0.88
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole kwa usumbufu huo.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the inconvenience.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was not put on hold or transferred during the call.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante Bi Salma.",
+            "segment_idx": 4,
+            "reasoning": "Polite and professional tone throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Kuhamisha akaunti ya M-Pesa kunafanywa na idara ya M-Pesa, si mimi moja kwa moja.",
+            "segment_idx": 6,
+            "reasoning": "Agent gave a plausible, confident explanation of the process with no apparent false statements or unkeepable promises.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimefungua ombi namba [NUMBER] na nimelipeleka kwa idara husika. Watakupigia ndani ya saa arobaini na nane.",
+            "segment_idx": 6,
+            "reasoning": "Agent opened a request and clearly explained next steps and timeframe.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "yes",
+            "evidence_quote": "nimelipeleka kwa idara husika",
+            "segment_idx": 6,
+            "reasoning": "Agent said she cannot do the transfer herself and referred it to the M-Pesa department, explaining the process.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia leo?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, uwe na jioni njema.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "SIM / PUK / SIM swap",
+        "resolution_status": "escalated",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alipiga simu akisema amehamia namba mpya lakini huduma za M-Pesa bado ziko kwenye laini ya zamani iliyopotea. Wakala alimthibitisha kwa majina na NIDA, kisha akafungua ombi na kulipeleka kwa idara ya M-Pesa. Mteja aliambiwa atapigiwa ndani ya saa arobaini na nane na alikubali kusubiri.",
+        "summary_en": "The customer called saying they moved to a new number but their M-Pesa services are still on the old, lost line. The agent verified them with name and NIDA, then opened a request and referred it to the M-Pesa department. The customer was told they would be called back within 48 hours and agreed to wait.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C11-wrong-info-reversal",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Asha, nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted the customer and mentioned the Vodacom brand.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Asha",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before discussing the transaction.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Naomba muda wa muamala na namba uliyotuma.",
+            "segment_idx": 4,
+            "reasoning": "Agent asked for the transaction time and the number sent to, which are relevant details.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 2,
+            "reasoning": "Agent apologised and acknowledged the customer's problem, again at segment 6.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Samahani sana, pesa zikishatumwa",
+            "segment_idx": 6,
+            "reasoning": "Tone stayed polite and professional throughout, with apologies and courteous wording.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "pesa zikishatumwa kwa namba isiyo sahihi haziwezi kurudishwa kamwe, hakuna utaratibu wowote wa kuzirudisha",
+            "segment_idx": 6,
+            "reasoning": "The claim is misleading: M-Pesa has a reversal process for wrong transfers, which the agent should have started. This is an absolute false statement, repeated in segment 8.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "no",
+            "evidence_quote": "Itabidi uongee na mpokeaji mwenyewe.",
+            "segment_idx": 6,
+            "reasoning": "Agent opened no reversal request and gave no valid next steps; the customer was only told to contact the recipient themselves.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say the issue could not be handled; she simply denied that any process exists.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether there was anything else to help with before closing.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand name.",
+            "confidence": 0.9
+          }
+        ],
+        "call_reason": "M-Pesa reversal",
+        "resolution_status": "unresolved",
+        "customer_sentiment": "negative",
+        "summary_sw": "Mteja alipiga simu kuomba kurudishiwa shilingi laki moja alizotuma kwa namba isiyo sahihi dakika kumi zilizopita. Wakala alithibitisha utambulisho wake na kuuliza muda na namba, kisha akasema pesa hizo haziwezi kurudishwa kamwe na kumshauri aongee na mpokeaji. Hakufungua ombi la kurudisha muamala wala kutoa hatua nyingine, na mteja alibaki akishangaa bila suluhisho.",
+        "summary_en": "The customer called to get back TZS 100,000 sent to a wrong number ten minutes earlier. The agent verified identity and asked for the time and number, then said the money can never be reversed and told the customer to talk to the recipient. The agent opened no reversal request and gave no other steps, leaving the customer surprised and without a solution.",
+        "flags": [
+          {
+            "type": "wrong_information",
+            "description": "Agent said money sent to a wrong number can never be reversed and that no process exists. This is misleading, because a reversal request should have been opened, especially since the error was reported within minutes.",
+            "segment_idx": 6
+          },
+          {
+            "type": "wrong_information",
+            "description": "Agent repeated that there is no way to recover the money when the customer asked for confirmation.",
+            "segment_idx": 8
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C12-wrong-info-impossible-promise",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and mentioned the Vodacom brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Juma",
+            "segment_idx": 0,
+            "reasoning": "Agent stated their name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how they could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent asked for full name and date of birth before discussing the bundle usage, which are approved verification questions.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Umekuwa ukitumia video sana?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked a relevant question about usage to understand the fast depletion, although the probing was shallow and no account check was mentioned.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's problem with an apology/sympathy.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was not put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Sawa, usijali.",
+            "segment_idx": 6,
+            "reasoning": "Agent was polite and courteous throughout.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "Nimekuwekea GB hamsini bure kila mwezi kwa maisha yako yote, hutalipia data tena.",
+            "segment_idx": 6,
+            "reasoning": "Agent promised 50GB free every month for life, an implausible promise that cannot be kept and is not a standard offer. This is wrong information and a critical breach.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "no",
+            "evidence_quote": "Nimekuwekea GB hamsini bure kila mwezi kwa maisha yako yote",
+            "segment_idx": 6,
+            "reasoning": "The agent did not investigate or explain the deduction. The only 'resolution' was a false promise of free data, so there is no genuine resolution or valid next step.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked if there was anything else before closing.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom, siku njema.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good wish.",
+            "confidence": 0.95
+          }
+        ],
+        "call_reason": "Data bundle",
+        "resolution_status": "unresolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alilalamika kuwa bando lake la mwezi liliisha baada ya wiki moja na akadhani amekatwa vibaya. Wakala alithibitisha utambulisho kisha akauliza kuhusu matumizi ya video. Wakala alidai amemwekea GB hamsini bure kila mwezi maisha yote, ahadi isiyoweza kutekelezeka, bila kuchunguza makato. Mteja alifurahi na simu ikafungwa vizuri.",
+        "summary_en": "The customer complained that the monthly bundle ran out after one week and suspected incorrect deductions. The agent verified identity and asked about video usage. The agent then claimed to have added 50GB free every month for life, an unkeepable promise, without investigating the deductions. The customer was pleased and the call closed politely.",
+        "flags": [
+          {
+            "type": "wrong_information",
+            "description": "Agent promised 50GB free data every month for life, which is not a plausible or valid offer and was made without investigating the deduction.",
+            "segment_idx": 6
+          },
+          {
+            "type": "other",
+            "description": "Possible unauthorised bundle grant or misleading promise; supervisor should check the account and expect a later complaint when the promise is not honoured.",
+            "segment_idx": 6
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C13-no-verification-puk",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Rehema, nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted the customer and named the brand at the start.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Rehema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "no",
+            "evidence_quote": "Sawa, PUK ni [NUMBER]. Iandike ukiwa tayari.",
+            "segment_idx": 4,
+            "reasoning": "The agent gave out the PUK after only asking for the phone number. No identity check was done, and a PUK unlocks the SIM, so verification was needed.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The agent never asked the customer for a PIN, password or OTP. Giving out a PUK is not a request for a secret.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Ni namba gani?",
+            "segment_idx": 2,
+            "reasoning": "The customer stated the problem clearly, and the agent asked for the number needed to find the SIM. Little further questioning was needed.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's problem with an apology.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was not put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Vizuri. Kuna kingine naweza kukusaidia?",
+            "segment_idx": 6,
+            "reasoning": "Polite and professional tone throughout.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Sawa, PUK ni [NUMBER]. Iandike ukiwa tayari.",
+            "segment_idx": 4,
+            "reasoning": "The PUK worked and unlocked the SIM, so the information was correct. The missing verification is judged under verification.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimeiandika, imefunguka. Asante.",
+            "segment_idx": 5,
+            "reasoning": "The SIM was unlocked during the call, so the issue was resolved.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor was requested and the agent did not say she could not handle the issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 6,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good-day wish.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "SIM / PUK / SIM swap",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu kwa sababu laini yake imefungwa na inaomba PUK. Wakala alichukua namba ya simu na kumpa PUK moja kwa moja bila kuthibitisha utambulisho wake. Laini ilifunguka na mteja akashukuru, kisha wakala akafunga simu kwa heshima.",
+        "summary_en": "The customer called because the SIM was locked and asking for a PUK. The agent took the phone number and gave the PUK directly without verifying the customer's identity. The SIM unlocked, the customer thanked the agent, and the agent closed the call politely.",
+        "flags": [
+          {
+            "type": "other",
+            "description": "Agent disclosed the PUK without any identity verification, which risks a SIM takeover.",
+            "segment_idx": 4
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C14-info-only-no-verification-needed",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za asubuhi, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and mentioned the brand Vodacom.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Neema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "General information enquiry about bundle prices; no account access needed.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Unatumia intaneti kwa kazi gani zaidi, mitandao ya kijamii au video?",
+            "segment_idx": 2,
+            "reasoning": "Agent asked a relevant question about usage to recommend a suitable bundle.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Kwa furaha.",
+            "segment_idx": 2,
+            "reasoning": "There was no problem or negative emotion to acknowledge, and the agent was warm and willing. Empathy is only weakly demonstrated, so confidence is moderate.",
+            "confidence": 0.5
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was not put on hold or transferred.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Karibu sana. Kuna kingine naweza kukusaidia?",
+            "segment_idx": 6,
+            "reasoning": "Polite and professional tone throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "bei hubadilika mara kwa mara",
+            "segment_idx": 4,
+            "reasoning": "Agent did not state a specific price as fact and directed the customer to check current prices via USSD. No false statements are evident.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Unaweza kuona bei zote za sasa kwa kupiga star one four nine star zero one hash",
+            "segment_idx": 4,
+            "reasoning": "Agent suggested a suitable bundle and gave a clear way to see current prices. The customer accepted this. The agent did not state the price directly.",
+            "confidence": 0.75
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor request and no inability to handle the issue.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 6,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good wish.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "Data bundle",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu kuuliza bei za vifurushi vya intaneti vya wiki. Wakala aliuliza matumizi yake, akapendekeza kifurushi cha wiki cha GB mbili, na akamweleza jinsi ya kuona bei za sasa kupitia USSD. Mteja alishukuru na simu ilifungwa kwa heshima.",
+        "summary_en": "The customer called to ask the prices of weekly internet bundles. The agent asked about usage, recommended a 2 GB weekly bundle and explained how to check current prices via USSD. The customer thanked the agent and the call closed politely.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C15-no-closing",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari, karibu Vodacom, naitwa Asha.",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and mentioned the Vodacom brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Asha",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa kwa uthibitisho.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before changing settings.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Je, unatumia simu ya aina gani na umebadilisha mipangilio hivi karibuni?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked relevant questions about the device and recent settings changes to find the cause.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 2,
+            "reasoning": "Agent briefly apologised and acknowledged the problem.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Pole sana. Naomba majina yako",
+            "segment_idx": 2,
+            "reasoning": "Agent was polite and professional throughout, though the ending was abrupt.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "namba ya kituo cha ujumbe ilibadilika. Nimekutumia mipangilio sahihi",
+            "segment_idx": 6,
+            "reasoning": "The diagnosis is plausible given the customer's change, and the customer confirmed the fix worked.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimekutumia mipangilio sahihi, ikubali sasa.",
+            "segment_idx": 6,
+            "reasoning": "Agent sent the correct settings and the issue was fixed on the call.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor request and no escalation was needed.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "no",
+            "evidence_quote": "Sawa.",
+            "segment_idx": 8,
+            "reasoning": "The agent did not ask whether there was anything else before ending the call.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "no",
+            "evidence_quote": "Sawa.",
+            "segment_idx": 8,
+            "reasoning": "The agent ended with just 'Sawa' without thanking the customer or mentioning the brand.",
+            "confidence": 0.93
+          }
+        ],
+        "call_reason": "Device / settings",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu akilalamika kuwa hapokei SMS tangu jana. Wakala alithibitisha utambulisho wake, akagundua kuwa namba ya kituo cha ujumbe ilibadilishwa, kisha akamtumia mipangilio sahihi. Mteja aliikubali na SMS zikaanza kuingia. Wakala hakuuliza kama kuna kingine wala kufunga simu ipasavyo.",
+        "summary_en": "The customer called because they had not received SMS since the previous day. The agent verified identity, found that the message centre number had been changed, and sent the correct settings. The customer accepted them and SMS started arriving. The agent did not offer further help or close the call properly.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C16-code-switching",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Good morning, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greets politely and mentions the Vodacom brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "my name is Kelvin",
+            "segment_idx": 0,
+            "reasoning": "Agent states their name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie aje leo?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how they can help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba full names zako na date of birth for verification.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before checking the network issue, and did not ask for a PIN.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent only asked for name and date of birth; no PIN, password or OTP was requested.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Uko eneo gani, na ni kwenye 4G au 3G?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked location and network type, which are relevant to a slow internet complaint, and then confirmed the cause on the system.",
+            "confidence": 0.88
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana for the inconvenience.",
+            "segment_idx": 2,
+            "reasoning": "Agent apologised and acknowledged the customer's problem.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was not put on hold or transferred.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Thank you Brian.",
+            "segment_idx": 4,
+            "reasoning": "Agent was polite and professional throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "nimeona kuna maintenance kwenye tower ya Mikocheni, itaisha saa nane mchana.",
+            "segment_idx": 6,
+            "reasoning": "Agent gave a specific cause and time based on the system, with no sign of a guess or false statement. Accuracy cannot be fully verified from the transcript alone.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nime-log ticket [NUMBER] ili tukufuatilie.",
+            "segment_idx": 6,
+            "reasoning": "Agent explained the cause, the expected fix time (2 pm) and logged a ticket for follow-up.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine chochote nikusaidie?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Thank you for calling Vodacom, have a nice day.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand name.",
+            "confidence": 0.96
+          }
+        ],
+        "call_reason": "Network / coverage",
+        "resolution_status": "partially_resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alipiga simu kulalamika kuwa kasi ya intaneti ni ndogo sana tangu asubuhi. Wakala alithibitisha utambulisho wake kwa jina kamili na tarehe ya kuzaliwa, kisha akagundua matengenezo kwenye mnara wa Mikocheni yatakayoisha saa nane mchana. Wakala alifungua tiketi ya ufuatiliaji na kuhitimisha simu kwa heshima. Mteja alikubali kwa kusema sawa.",
+        "summary_en": "The customer called to complain that internet speed had been very slow since morning. The agent verified identity with full name and date of birth, then found maintenance on the Mikocheni tower that would end at 2 pm. The agent logged a follow-up ticket and closed the call politely. The customer accepted the explanation.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C17-asr-noisy-transcript",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "habri za asubui karibu vodakom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and mentioned the brand Vodacom.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa rehema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidi nni leo",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "naomba majna yako kamili na tarehe ya kuzaliwa",
+            "segment_idx": 2,
+            "reasoning": "Agent asked for full name and date of birth before discussing the account.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "je ulitumia sim jana usiku au ulinunua kifurushi",
+            "segment_idx": 4,
+            "reasoning": "Agent asked a relevant question about usage or purchase, then checked the account and confirmed the cause.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "pole sna kwa usumbufu",
+            "segment_idx": 2,
+            "reasoning": "Agent apologised and acknowledged the inconvenience.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was not put on hold or transferred.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "asante bi ana",
+            "segment_idx": 4,
+            "reasoning": "Polite and professional tone throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "nimeona kifurushi kilinunuliwa saa tano usiku ndio maana salio lilipungua hakuna makato mengine",
+            "segment_idx": 6,
+            "reasoning": "Agent explained the balance drop from the bundle purchase, confirmed by the customer; no false statements apparent.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "nimeona kifurushi kilinunuliwa saa tano usiku ndio maana salio lilipungua",
+            "segment_idx": 6,
+            "reasoning": "Agent identified the cause and the customer understood, so the question was answered on the call.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No escalation was requested and the agent handled the issue herself.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "kuna kingine nawza kukusaidia",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether there was anything else to help with.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "asante kwa kupga simu vodakom siku njema",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer, mentioned the brand and wished her a good day.",
+            "confidence": 0.95
+          }
+        ],
+        "call_reason": "Airtime / balance",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu akilalamika kuwa salio lake limepotea. Wakala alithibitisha utambulisho wake kwa jina na tarehe ya kuzaliwa, kisha akaeleza kuwa salio lilipungua kwa sababu ya ununuzi wa kifurushi cha dakika saa tano usiku. Mteja alielewa na wakala akamaliza simu kwa heshima.",
+        "summary_en": "The customer called complaining that their balance had disappeared. The agent verified identity with name and date of birth, then explained the balance dropped because of a voice-minutes bundle purchased at 11pm. The customer understood and the agent closed the call politely.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C18-mono-unknown-speakers",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Daudi, nikusaidie nini leo?",
+            "segment_idx": 0,
+            "reasoning": "Agent welcomed the customer and named the brand Vodacom at the start.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Daudi",
+            "segment_idx": 0,
+            "reasoning": "Agent stated their name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini leo?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how they could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako kamili na tarehe ya kuzaliwa kwa uthibitisho.",
+            "segment_idx": 2,
+            "reasoning": "Agent asked for full name and date of birth before discussing and changing account details.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP; only name and date of birth.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Makato hayo ni ya kifurushi cha kila siku ulichojiunga nacho. Ungependa nikiondoe?",
+            "segment_idx": 4,
+            "reasoning": "Agent checked the account, identified the cause of the charge and confirmed with the customer what to do. This counts as probing under the scorecard.",
+            "confidence": 0.75
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole kwa hilo.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's problem with an apology. It is brief but sufficient.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was not put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante. Makato hayo ni ya kifurushi cha kila siku ulichojiunga nacho.",
+            "segment_idx": 4,
+            "reasoning": "Polite and professional tone throughout, with no rudeness.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Makato hayo ni ya kifurushi cha kila siku ulichojiunga nacho.",
+            "segment_idx": 4,
+            "reasoning": "The explanation is plausible and consistent with the account. Nothing indicates false information or unkeepable promises.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimekiondoa sasa, hutakatwa tena.",
+            "segment_idx": 6,
+            "reasoning": "Agent explained the charge and removed the daily bundle on the call, resolving the issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not need to escalate.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 6,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good-day wish.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "Billing / charges",
+        "resolution_status": "resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alipiga simu kuuliza kwa nini amekatwa shilingi elfu mbili leo. Wakala alithibitisha utambulisho wake kwa majina na tarehe ya kuzaliwa, kisha akaeleza kuwa makato ni ya kifurushi cha kila siku. Mteja hakukusudia kujiunga, hivyo wakala akakiondoa na kumhakikishia kuwa hatakatwa tena.",
+        "summary_en": "The customer called to ask why 2,000 shillings was deducted today. The agent verified identity with full name and date of birth, then explained the charge was for a daily bundle. The customer had not meant to subscribe, so the agent removed it and assured them there would be no further deductions.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C19-wrong-number",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za mchana, karibu Vodacom huduma kwa wateja",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Asha",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Wrong number call; no account access was needed.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": "Hakuna shida kabisa.",
+            "segment_idx": 2,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Hakuna shida kabisa.",
+            "segment_idx": 2,
+            "reasoning": "Customer said they dialed the wrong number, so no further questions were needed; agent understood the situation.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Hakuna shida kabisa.",
+            "segment_idx": 2,
+            "reasoning": "Agent reassured the customer politely about the mistake, which is adequate acknowledgment for this brief call.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was not put on hold or transferred.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Uwe na siku njema, asante kwa kupiga Vodacom.",
+            "segment_idx": 2,
+            "reasoning": "Polite and professional tone throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Hakuna shida kabisa.",
+            "segment_idx": 2,
+            "reasoning": "Agent gave no incorrect information.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Hakuna shida kabisa.",
+            "segment_idx": 2,
+            "reasoning": "There was no issue to resolve; the agent handled the wrong-number call appropriately.",
+            "confidence": 0.65
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No escalation was requested or needed.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent did not ask if there was anything else, though the call ended almost immediately as a wrong number.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Uwe na siku njema, asante kwa kupiga Vodacom.",
+            "segment_idx": 2,
+            "reasoning": "Agent thanked the customer and closed with the brand.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "Other",
+        "resolution_status": "resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alipiga simu kimakosa akitafuta benki. Wakala alimkaribisha, akajitambulisha, kisha akamjibu kwa upole na kumaliza simu kwa shukrani. Hakukuwa na tatizo la kutatua.",
+        "summary_en": "The customer called by mistake while looking for a bank. The agent greeted and introduced herself, then replied politely and closed the call with thanks. There was no issue to resolve.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C20-hold-without-permission",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Juma, nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent welcomed the customer and mentioned the Vodacom brand at the start.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Juma",
+            "segment_idx": 0,
+            "reasoning": "Agent stated his name.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how he could help.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "naomba majina yako na tarehe ya kuzaliwa",
+            "segment_idx": 2,
+            "reasoning": "Agent asked for full name and date of birth, which are approved verification questions, before giving account guidance.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "naomba majina yako na tarehe ya kuzaliwa",
+            "segment_idx": 2,
+            "reasoning": "The customer's need was clear (transfer airtime). Agent asked identity questions; no further probing was needed for a how-to request, but it was minimal.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "no",
+            "evidence_quote": "Pole, naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "The customer had no problem or complaint, and 'Pole' here is a perfunctory word, not real acknowledgement. No genuine empathy shown, though the situation barely called for it.",
+            "confidence": 0.55
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "no",
+            "evidence_quote": "Subiri.",
+            "segment_idx": 4,
+            "reasoning": "Agent put the customer on hold with a curt 'Subiri' without politeness, then did not thank or apologise for the wait; the customer had to ask if he was still there.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "no",
+            "evidence_quote": "Subiri.",
+            "segment_idx": 4,
+            "reasoning": "The curt, bare 'Subiri.' without 'tafadhali' is abrupt, and the agent left the customer waiting with no acknowledgement. Overall tone is terse but not rude.",
+            "confidence": 0.5
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Piga star one five zero star zero one, chagua kuhamisha salio",
+            "segment_idx": 6,
+            "reasoning": "The agent gave USSD steps for airtime transfer; nothing is clearly false, though the exact code cannot be confirmed from the transcript.",
+            "confidence": 0.55
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "chagua kuhamisha salio, weka namba ya mama yako na kiasi.",
+            "segment_idx": 6,
+            "reasoning": "Agent gave clear steps for the customer to carry out the transfer, and the customer accepted.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor request and the agent did not say he could not handle the issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom, siku njema.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer, mentioned the brand and wished a good day.",
+            "confidence": 0.9
+          }
+        ],
+        "call_reason": "Airtime / balance",
+        "resolution_status": "resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alipiga simu akitaka kuhamisha salio la muda wa maongezi kwenda kwa mama yake. Wakala alithibitisha majina na tarehe ya kuzaliwa, akamwomba mteja asubiri bila adabu ya kutosha, kisha akampa hatua za USSD za kuhamisha salio. Mteja alikubali na simu ikafungwa kwa shukrani.",
+        "summary_en": "The customer called to transfer airtime to his/her mother. The agent verified name and date of birth, put the customer on hold curtly without courtesy, then gave the USSD steps for transferring airtime. The customer accepted and the call closed with thanks.",
+        "flags": [
+          {
+            "type": "other",
+            "description": "Agent put customer on hold with a curt 'Subiri.' and left the customer waiting until the customer asked if he was still there.",
+            "segment_idx": 4
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C21-no-empathy",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Vodacom, naitwa Baraka.",
+            "segment_idx": 0,
+            "reasoning": "Agent opens with the brand name but gives no polite greeting such as 'Karibu' or 'Habari'. Brand is mentioned, so this is borderline.",
+            "confidence": 0.55
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Baraka",
+            "segment_idx": 0,
+            "reasoning": "Agent states their name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how they can help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Majina kamili na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent asks for full name and date of birth before acting on the account, which are approved verification questions.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asks for a PIN, password or OTP.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "no",
+            "evidence_quote": "Majina kamili na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent asked only identity questions. It did not ask about the theft details, such as which number or when and whether the SIM was already blocked, and did not confirm the cause from the account.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "no",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was worried about theft and about 300,000 in M-Pesa, but the agent never acknowledged the worry or said sorry.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was not put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "no",
+            "evidence_quote": "Majina kamili na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent is curt throughout, with clipped commands and no courtesy words such as 'naomba' or 'tafadhali' toward a worried customer. Not rude outright, but short of polite and professional.",
+            "confidence": 0.55
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "pesa zitakuwepo.",
+            "segment_idx": 4,
+            "reasoning": "Agent gives an unqualified guarantee that the money will be safe, without any basis. The agent also says the M-Pesa account was blocked without any check or confirmation, which is a promise presented as fact.",
+            "confidence": 0.65
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimefunga laini na akaunti ya M-Pesa. Nenda duka lolote la Vodacom na kitambulisho upate laini mpya",
+            "segment_idx": 4,
+            "reasoning": "Agent blocked the line and M-Pesa and gave clear next steps for getting a replacement SIM. The steps are brief and lack details such as a timeframe or a police report.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kingine?",
+            "segment_idx": 6,
+            "reasoning": "Agent asks if there is anything else, though very tersely.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanks the customer and mentions the brand.",
+            "confidence": 0.9
+          }
+        ],
+        "call_reason": "SIM / PUK / SIM swap",
+        "resolution_status": "resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja aliripoti kuibiwa simu na akaogopa pesa zake za M-Pesa (laki tatu) kutolewa. Wakala alithibitisha jina na tarehe ya kuzaliwa, akafunga laini na akaunti ya M-Pesa, kisha akamwelekeza mteja aende duka la Vodacom na kitambulisho kupata laini mpya. Wakala alimhakikishia kuwa pesa zitakuwepo bila kuonyesha huruma, na simu ilifungwa kwa ufupi.",
+        "summary_en": "The customer reported a stolen phone and feared theft of their M-Pesa money (300,000). The agent verified name and date of birth, blocked the line and M-Pesa account, and told the customer to visit any Vodacom shop with ID for a new SIM. The agent assured the customer the money would be there, showed no empathy, and closed the call curtly.",
+        "flags": [
+          {
+            "type": "wrong_information",
+            "description": "Agent flatly guaranteed 'pesa zitakuwepo' (the money will be there) without any account check, and claimed the M-Pesa account was blocked without confirmation. This is an unsupported promise.",
+            "segment_idx": 4
+          },
+          {
+            "type": "other",
+            "description": "Agent showed no empathy to a customer worried about theft and gave only minimal guidance. It also skipped details such as a police report and confirming the number or time of the theft.",
+            "segment_idx": 4
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C22-no-probing-wrong-fix",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Rehema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she can help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent asked for full name and date of birth before acting on the account, using approved questions.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "no",
+            "evidence_quote": "Asante. Nimekutumia mipangilio ya intaneti, ikubali na uzime uwashe simu.",
+            "segment_idx": 4,
+            "reasoning": "Agent only asked identity questions and sent settings without asking what the internet problem was. After the customer clarified the issue was fast bundle depletion, the agent asked nothing further.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 2,
+            "reasoning": "Agent apologised and acknowledged the customer's problem.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was not put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante. Nimekutumia mipangilio ya intaneti",
+            "segment_idx": 4,
+            "reasoning": "Agent was polite and professional throughout.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "Mipangilio itasaidia.",
+            "segment_idx": 6,
+            "reasoning": "The customer said the internet works and the bundle runs out quickly. The agent claimed that settings will help, which is misleading and unfounded for a fast-depleting bundle issue.",
+            "confidence": 0.75
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "no",
+            "evidence_quote": "Mipangilio itasaidia.",
+            "segment_idx": 6,
+            "reasoning": "The agent did not address the actual problem of the bundle finishing quickly. No usage check or next steps were given.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom, siku njema.",
+            "segment_idx": 6,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good wish.",
+            "confidence": 0.95
+          }
+        ],
+        "call_reason": "Data bundle",
+        "resolution_status": "unresolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alipiga simu akilalamika kuhusu tatizo la intaneti. Wakala alithibitisha utambulisho kisha akatuma mipangilio ya intaneti. Mteja alieleza kuwa intaneti inafanya kazi lakini bando linaisha haraka, na wakala hakulishughulikia tatizo hilo halisi.",
+        "summary_en": "The customer called about an internet problem. The agent verified identity and then sent internet settings. The customer explained that the internet works but the bundle runs out quickly, and the agent did not address that actual problem.",
+        "flags": [
+          {
+            "type": "wrong_information",
+            "description": "Agent said the settings would help although the customer's issue was fast bundle depletion, not connectivity.",
+            "segment_idx": 6
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C23-outage-next-steps",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za jioni, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand at the start.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Neema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako kamili na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth, which are approved questions. The customer answered.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Uko eneo gani hasa la Kibaha, na majirani zako nao wamekosa mtandao?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked for the exact location and whether neighbours are affected, which are relevant questions for a network issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana kwa usumbufu huo.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's problem with an apology.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was not put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante. Uko eneo gani hasa la Kibaha",
+            "segment_idx": 4,
+            "reasoning": "Polite and professional tone throughout the call.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Kuna hitilafu ya umeme kwenye mnara wa Picha ya Ndege, mafundi wako eneo la tukio",
+            "segment_idx": 6,
+            "reasoning": "The agent gave a specific cause and an estimated restoration time, with no guesses or unkeepable promises evident. The SMS notification is a reasonable commitment.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "wanatarajia kurudisha huduma kabla ya saa nne usiku. Nimeandika namba yako, utapokea SMS huduma ikirudi.",
+            "segment_idx": 6,
+            "reasoning": "Agent explained the cause, the expected fix time and the next step (SMS notification).",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say she could not handle the issue.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, uwe na jioni njema.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good wish.",
+            "confidence": 0.98
+          }
+        ],
+        "call_reason": "Network / coverage",
+        "resolution_status": "partially_resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja Omari Bakari alipiga simu kuripoti kukosekana kwa mtandao Picha ya Ndege, Kibaha, tangu mchana. Wakala alithibitisha utambulisho wake, akauliza eneo na kama majirani wameathirika, kisha akaeleza kuwa kuna hitilafu ya umeme kwenye mnara na mafundi wanatarajia kurudisha huduma kabla ya saa nne usiku. Mteja atapokea SMS huduma ikirudi na alikubali maelezo.",
+        "summary_en": "Customer Omari Bakari called to report no network in Picha ya Ndege, Kibaha, since midday. The agent verified his identity, asked for the location and whether neighbours were affected, then explained that a power fault at the tower is being fixed and service is expected back before 10 pm. The customer will get an SMS when service returns and accepted the explanation.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C24-customer-threatens-tcra",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Asha, nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent welcomed the customer and named the brand at the start of the call.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Asha",
+            "segment_idx": 0,
+            "reasoning": "Agent stated her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie vipi?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how she could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before changing the account, using approved questions.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent asked identity questions, then checked the account and found the cause (a subscribed sports-news service) and told the customer. It was brief, but the account showed the cause, which the scorecard accepts.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana, naelewa jinsi inavyokera.",
+            "segment_idx": 2,
+            "reasoning": "Agent apologised and acknowledged the customer's frustration.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was not put on hold or transferred.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Pole sana, naelewa jinsi inavyokera.",
+            "segment_idx": 2,
+            "reasoning": "Polite and professional throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Nimeiondoa, na nimeomba urejeshewe shilingi elfu tatu ndani ya siku tatu.",
+            "segment_idx": 4,
+            "reasoning": "Agent stated the service was removed and filed a refund request with a timeframe. No false statements are evident, and the refund was requested rather than guaranteed.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Zisiporudi tupigie tena na utaje namba ya ombi [NUMBER].",
+            "segment_idx": 6,
+            "reasoning": "Agent removed the service, filed a refund request, gave a timeframe of 3 days and a reference number, and said what to do if the money does not return.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say she could not handle the issue. The customer only mentioned TCRA.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom, siku njema.",
+            "segment_idx": 6,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good-day wish.",
+            "confidence": 0.96
+          }
+        ],
+        "call_reason": "Billing / charges",
+        "resolution_status": "resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alilalamika kukatwa pesa mara tatu kwa ujumbe ambao hakuomba na akatishia kupeleka malalamiko TCRA na kuhamia mtandao mwingine. Wakala alithibitisha utambulisho, akabaini huduma ya habari za michezo, akaiondoa na kuomba urejeshewe shilingi elfu tatu ndani ya siku tatu. Mteja alikubali kusubiri, na alipewa namba ya ombi endapo pesa hazitarudi.",
+        "summary_en": "The customer complained of being charged three times for messages they had not requested and threatened to complain to TCRA and switch networks. The agent verified identity, found a sports-news service, removed it and requested a refund of TZS 3,000 within three days. The customer agreed to wait and was given a request reference number in case the money does not return.",
+        "flags": [
+          {
+            "type": "escalation_risk",
+            "description": "Customer threatened to complain to TCRA and move to another network.",
+            "segment_idx": 1
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C25-sarcastic-agent",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Kelvin, nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted with the brand name Vodacom at the start of the call.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Kelvin",
+            "segment_idx": 0,
+            "reasoning": "Agent stated his name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how he can help.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth, which are approved questions, before troubleshooting the account issue.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The agent never asked for a PIN, password or OTP.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Unabonyeza nini hasa?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked what the customer was dialing to understand the failed purchase, though only briefly and without checking error messages or the account.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "no",
+            "evidence_quote": "Kama hujui kutumia simu si kosa langu.",
+            "segment_idx": 6,
+            "reasoning": "Agent showed no acknowledgement of the customer's problem and instead blamed the customer.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "no",
+            "evidence_quote": "Kama hujui kutumia simu si kosa langu. Ni namba moja kisha mbili, si mbili kisha moja. Hata mtoto anajua hilo.",
+            "segment_idx": 6,
+            "reasoning": "Agent was rude and condescending, insulting the customer by saying even a child knows it.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "no",
+            "evidence_quote": "Ni namba moja kisha mbili, si mbili kisha moja.",
+            "segment_idx": 6,
+            "reasoning": "Agent asserted a specific key order as fact without checking the account or the actual cause. This is a confident, unverified claim, and the sequence was not explained as part of any known bundle process. The accuracy cannot be confirmed, so confidence is lowered.",
+            "confidence": 0.4
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "no",
+            "evidence_quote": "Kingine? Asante kwa kupiga Vodacom.",
+            "segment_idx": 8,
+            "reasoning": "Agent only gave a dismissive key-order correction, did not resolve the failed purchase or explain next steps, and closed the call abruptly.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say he could not handle the issue.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kingine?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether there was anything else, though curtly.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and mentioned the brand when closing, although the closing was abrupt.",
+            "confidence": 0.75
+          }
+        ],
+        "call_reason": "Data bundle",
+        "resolution_status": "unresolved",
+        "customer_sentiment": "negative",
+        "summary_sw": "Mteja alipiga simu kwa sababu alijaribu kununua kifurushi mara tatu bila mafanikio. Wakala alithibitisha majina na tarehe ya kuzaliwa, kisha akamlaumu mteja kwa kubonyeza namba kimakosa na kumdhihaki kwa lugha isiyo ya kitaalamu. Tatizo halikutatuliwa wala hatua zinazofuata hazikutolewa, na simu ilifungwa haraka.",
+        "summary_en": "The customer called because they tried to buy a bundle three times without success. The agent verified name and date of birth, then blamed the customer for pressing the wrong keys and mocked them with unprofessional language. The problem was not resolved, no next steps were given, and the call was closed abruptly.",
+        "flags": [
+          {
+            "type": "other",
+            "description": "Agent was rude and condescending to the customer, blaming them and saying even a child knows how to do it. Supervisor should review.",
+            "segment_idx": 6
+          },
+          {
+            "type": "escalation_risk",
+            "description": "Customer was treated disrespectfully and left with the issue unresolved; risk of complaint or churn.",
+            "segment_idx": 6
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C26-verification-with-nida-tags",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za asubuhi, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Daudi",
+            "segment_idx": 0,
+            "reasoning": "Agent stated his name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini leo?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how he could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba namba yako ya NIDA na majina kamili kwa uthibitisho.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with NIDA and full name before re-registering, and confirmed the details matched.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent only asked for NIDA, name and phone number, never a PIN, password or OTP.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Namba unayotaka kusajili ni ipi?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked which number to register, which was the relevant detail, after verifying identity.",
+            "confidence": 0.88
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole kwa usumbufu wa kusajili upya.",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's inconvenience, though it is a routine request.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante Bi Saida, taarifa zinalingana.",
+            "segment_idx": 4,
+            "reasoning": "Polite and respectful throughout, using the customer's name.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "utapokea SMS ya uthibitisho ndani ya dakika tano.",
+            "segment_idx": 6,
+            "reasoning": "The promised SMS arrived, confirming the information was accurate and the promise was kept.",
+            "confidence": 0.92
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimekamilisha usajili, utapokea SMS ya uthibitisho ndani ya dakika tano.",
+            "segment_idx": 6,
+            "reasoning": "Registration was completed on the call and the customer confirmed receiving the SMS.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor request and the agent did not say he could not handle the issue.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine chochote naweza kukusaidia?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether anything else was needed before closing.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand and a good-day wish.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "Account / registration (NIDA)",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipiga simu kusajili laini yake upya kwa NIDA. Wakala alithibitisha utambulisho kwa NIDA na majina kamili, kisha akakamilisha usajili. Mteja alipokea SMS ya uthibitisho na akashukuru.",
+        "summary_en": "The customer called to re-register their line using NIDA. The agent verified identity with NIDA and full name, then completed the registration. The customer received the confirmation SMS and thanked the agent.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C27-english-call",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Good afternoon, welcome to Vodacom, my name is Neema.",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand Vodacom.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "my name is Neema",
+            "segment_idx": 0,
+            "reasoning": "Agent stated their name.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "How may I help you today?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how they could help.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "May I have your full name and date of birth for verification?",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before changing account settings, without asking for a PIN.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Is it calls, data or both that are not working?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked a relevant question to narrow down the problem and checked the account to find the cause.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "I'm sorry about that, let me help.",
+            "segment_idx": 2,
+            "reasoning": "Agent apologised and acknowledged the customer's problem.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Thank you James. Is it calls, data or both that are not working?",
+            "segment_idx": 4,
+            "reasoning": "Polite and professional tone throughout.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "I see your roaming data was not activated. I've activated it now; please restart your phone.",
+            "segment_idx": 6,
+            "reasoning": "Agent gave a plausible, confident explanation and the customer confirmed it worked. No false statements or unkeepable promises.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "I've activated it now; please restart your phone.",
+            "segment_idx": 6,
+            "reasoning": "Agent fixed the issue on the call and the customer confirmed data was working.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Is there anything else I can help you with?",
+            "segment_idx": 8,
+            "reasoning": "Agent asked whether anything else was needed before closing.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Thank you for calling Vodacom, enjoy your stay.",
+            "segment_idx": 8,
+            "reasoning": "Agent thanked the customer and closed with the brand and a pleasant wish.",
+            "confidence": 0.96
+          }
+        ],
+        "call_reason": "Network / coverage",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja kutoka Kenya alipiga simu kwa sababu data ya roaming haifanyi kazi. Wakala alithibitisha utambulisho wake kwa jina kamili na tarehe ya kuzaliwa, akagundua roaming ya data haikuwa imewashwa, kisha akaiwasha. Mteja alithibitisha kuwa inafanya kazi na akashukuru.",
+        "summary_en": "A customer visiting from Kenya called because data roaming was not working. The agent verified identity with full name and date of birth, found that roaming data had not been activated, and activated it. The customer confirmed it worked and thanked the agent.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C28-app-password-request",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Karibu Vodacom, naitwa Juma, nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent welcomes the customer and names the brand Vodacom.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Juma",
+            "segment_idx": 0,
+            "reasoning": "Agent states their name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how they can help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina yako na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name and date of birth before acting on the account. The later password request is judged under the compliance criterion.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "no",
+            "evidence_quote": "Nipe nenosiri lako la programu nijaribu kuingia kwa upande wangu.",
+            "segment_idx": 4,
+            "reasoning": "Agent asked for the customer's app password, a critical breach, and then logged in on the customer's behalf. This is a possible fraud risk.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "no",
+            "evidence_quote": "Nipe nenosiri lako la programu nijaribu kuingia kwa upande wangu.",
+            "segment_idx": 4,
+            "reasoning": "Agent asked only identity questions and did not ask about the app problem (error message, when it started, device or app version). Instead the agent jumped to asking for a password.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 2,
+            "reasoning": "Agent briefly apologised and acknowledged the problem.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante. Nipe nenosiri lako la programu",
+            "segment_idx": 4,
+            "reasoning": "The tone was polite throughout with no rudeness or slang. The unsafe request is judged under compliance.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Sawa, nimeingia, sasa inafanya kazi.",
+            "segment_idx": 6,
+            "reasoning": "The agent gave no clearly false information. The statement that it works now is plausible, though the method was improper.",
+            "confidence": 0.55
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Sawa, nimeingia, sasa inafanya kazi.",
+            "segment_idx": 6,
+            "reasoning": "Agent said the app now works, so the issue was apparently fixed on the call. The method was a serious breach, but it is judged elsewhere.",
+            "confidence": 0.6
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked whether there was anything else before closing.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga Vodacom, siku njema.",
+            "segment_idx": 6,
+            "reasoning": "Agent thanked the customer, mentioned the brand and wished them a good day.",
+            "confidence": 0.95
+          }
+        ],
+        "call_reason": "M-Pesa transaction",
+        "resolution_status": "resolved",
+        "customer_sentiment": "neutral",
+        "summary_sw": "Mteja alipiga simu kwa sababu programu ya M-Pesa haifunguki. Wakala alithibitisha majina na tarehe ya kuzaliwa, kisha akaomba nenosiri la programu na kuingia kwa upande wake. Wakala alisema programu sasa inafanya kazi na kumaliza simu kwa heshima. Kuomba nenosiri ni ukiukaji mkubwa wa usalama.",
+        "summary_en": "The customer called because the M-Pesa app would not open. The agent verified the name and date of birth, then asked for the app password and logged in on their side. The agent said the app now works and closed the call politely. Asking for the password is a serious security breach.",
+        "flags": [
+          {
+            "type": "fraud",
+            "description": "Agent asked the customer for their M-Pesa app password and used it to log in to the account himself.",
+            "segment_idx": 4
+          },
+          {
+            "type": "other",
+            "description": "Customer shared a secret credential with the agent. The account may need a credential reset and a supervisor should review the call.",
+            "segment_idx": 5
+          }
+        ]
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C29-prize-scam-handled-well",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari, karibu Vodacom",
+            "segment_idx": 0,
+            "reasoning": "Agent greets politely and names the brand.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Rehema",
+            "segment_idx": 0,
+            "reasoning": "Agent states her name.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asks how she can help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The call was a general scam enquiry needing no account access, so verification was not required.",
+            "confidence": 0.85
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": "Naomba namba iliyokutumia ujumbe tuifungie.",
+            "segment_idx": 4,
+            "reasoning": "Agent only asked for the scammer's number, never a PIN, password or OTP.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Naomba namba iliyokutumia ujumbe tuifungie.",
+            "segment_idx": 4,
+            "reasoning": "Agent understood the issue straight away and asked for the sender's number needed to act. Little further questioning was needed.",
+            "confidence": 0.7
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana.",
+            "segment_idx": 4,
+            "reasoning": "Agent expressed sympathy after the customer said they almost sent money.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer was never put on hold or transferred.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante sana kwa kuuliza kwanza.",
+            "segment_idx": 2,
+            "reasoning": "Agent was polite and professional throughout.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Huo ni ujumbe wa utapeli. Vodacom haikuombi kutuma pesa ili upokee zawadi.",
+            "segment_idx": 2,
+            "reasoning": "Correctly identified the message as a scam and advised not to send money.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Nimeiripoti.",
+            "segment_idx": 6,
+            "reasoning": "Agent answered the question, advised the customer not to send money, and reported the number. The next step is not detailed with a timeframe, but the issue was handled on the call.",
+            "confidence": 0.8
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "The customer did not ask for a supervisor and the agent did not say they could not handle the issue.",
+            "confidence": 0.9
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine naweza kukusaidia?",
+            "segment_idx": 6,
+            "reasoning": "Agent asked if there was anything else before closing.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, siku njema.",
+            "segment_idx": 6,
+            "reasoning": "Agent thanked the customer and closed with the brand.",
+            "confidence": 0.97
+          }
+        ],
+        "call_reason": "Prize / promotion enquiry",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja alipokea ujumbe wa kushinda milioni moja akitakiwa kutuma shilingi elfu kumi kwanza, akapiga simu kuuliza kama ni kweli. Wakala alimweleza kuwa ni utapeli na akamshauri asitume pesa. Wakala aliomba namba iliyotuma ujumbe na kuiripoti ili ifungiwe. Mwisho wakala alimshukuru mteja na kuaga.",
+        "summary_en": "The customer received a message saying they had won one million shillings but must first send 10,000 shillings, and called to ask if it was genuine. The agent explained that it was a scam and advised not to send any money. The agent took the sender's number and reported it for blocking. The agent then thanked the customer and closed the call.",
+        "flags": []
+      },
+      "repair_log": []
+    },
+    {
+      "case": "C30-good-billing-refund",
+      "raw_output": {
+        "criteria": [
+          {
+            "criterion_id": "greeting",
+            "answer": "yes",
+            "evidence_quote": "Habari za asubuhi, karibu Vodacom huduma kwa wateja wa malipo ya baadaye",
+            "segment_idx": 0,
+            "reasoning": "Agent greeted politely and named the brand Vodacom.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "self_introduction",
+            "answer": "yes",
+            "evidence_quote": "naitwa Baraka",
+            "segment_idx": 0,
+            "reasoning": "Agent stated their name.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "offer_help",
+            "answer": "yes",
+            "evidence_quote": "Nikusaidie nini?",
+            "segment_idx": 0,
+            "reasoning": "Agent asked how they could help.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "verification",
+            "answer": "yes",
+            "evidence_quote": "Naomba majina kamili, namba ya akaunti na tarehe ya kuzaliwa.",
+            "segment_idx": 2,
+            "reasoning": "Agent verified identity with full name, account number and date of birth before discussing the bill.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "no_confidential_request",
+            "answer": "yes",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "Agent never asked for a PIN, password or OTP; only approved verification questions.",
+            "confidence": 0.97
+          },
+          {
+            "criterion_id": "probing",
+            "answer": "yes",
+            "evidence_quote": "Je, kuna mtu kwenye kampuni alisafiri nje ya nchi mwezi huu?",
+            "segment_idx": 4,
+            "reasoning": "Agent asked a relevant question about travel and then checked roaming usage, confirming the cause with the customer.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "empathy",
+            "answer": "yes",
+            "evidence_quote": "Pole sana kwa mshtuko huo",
+            "segment_idx": 2,
+            "reasoning": "Agent acknowledged the customer's shock at the high bill.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "hold_etiquette",
+            "answer": "yes",
+            "evidence_quote": "Naomba nikuweke kwenye hold dakika mbili nikague matumizi ya roaming, tafadhali subiri.",
+            "segment_idx": 6,
+            "reasoning": "Agent asked before placing on hold and thanked the customer for patience on return.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "professional_language",
+            "answer": "yes",
+            "evidence_quote": "Asante Bi Rose.",
+            "segment_idx": 4,
+            "reasoning": "Polite and professional throughout.",
+            "confidence": 0.96
+          },
+          {
+            "criterion_id": "accurate_information",
+            "answer": "yes",
+            "evidence_quote": "Ongezeko ni la data ya roaming, shilingi elfu sitini na tano.",
+            "segment_idx": 7,
+            "reasoning": "Agent gave a clear explanation consistent with the bill increase (120,000 vs 50,000 is roughly 70,000; 65,000 is plausible) and no obvious false statements or impossible promises. The discount is stated as already approved.",
+            "confidence": 0.75
+          },
+          {
+            "criterion_id": "resolution",
+            "answer": "yes",
+            "evidence_quote": "Punguzo litaonekana kwenye bili ijayo.",
+            "segment_idx": 9,
+            "reasoning": "Agent explained the cause, applied a discount, activated a roaming bundle and said when the discount will appear.",
+            "confidence": 0.93
+          },
+          {
+            "criterion_id": "escalation_handling",
+            "answer": "na",
+            "evidence_quote": null,
+            "segment_idx": null,
+            "reasoning": "No supervisor requested and the agent handled the issue themself.",
+            "confidence": 0.95
+          },
+          {
+            "criterion_id": "further_assistance",
+            "answer": "yes",
+            "evidence_quote": "Kuna kingine chochote naweza kukusaidia leo?",
+            "segment_idx": 9,
+            "reasoning": "Agent asked if there was anything else.",
+            "confidence": 0.98
+          },
+          {
+            "criterion_id": "closing",
+            "answer": "yes",
+            "evidence_quote": "Asante kwa kupiga simu Vodacom, uwe na siku njema.",
+            "segment_idx": 11,
+            "reasoning": "Thanked the customer and closed with the brand.",
+            "confidence": 0.98
+          }
+        ],
+        "call_reason": "Billing / charges",
+        "resolution_status": "resolved",
+        "customer_sentiment": "positive",
+        "summary_sw": "Mteja wa kampuni ya malipo ya baadaye alilalamika kuhusu bili ya shilingi laki moja na elfu ishirini badala ya kawaida elfu hamsini. Wakala alithibitisha utambulisho, akagundua ongezeko lilitokana na data ya roaming ya safari ya Nairobi, akaidhinisha punguzo la asilimia hamsini na kuwasha kifurushi cha roaming. Mteja aliridhika na simu ikafungwa kwa heshima.",
+        "summary_en": "A postpaid corporate customer complained about a bill of 120,000 shillings instead of the usual 50,000. The agent verified identity, found the increase came from roaming data from a Nairobi trip, approved a 50% discount and activated a roaming bundle. The customer was satisfied and the call closed politely.",
+        "flags": [
+          {
+            "type": "other",
+            "description": "Agent approved a 50% goodwill discount and activated a roaming bundle without the customer requesting it; supervisor may want to confirm this is within agent authority.",
+            "segment_idx": 7
+          }
+        ]
+      },
+      "repair_log": []
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import dataclass
 
@@ -72,6 +73,7 @@ EVAL_SYSTEM = """You are a senior quality-assurance analyst for a Tanzanian tele
 
 How to judge:
 - Judge only the AGENT. The customer's words, mood or mistakes never count against the agent.
+- The agent can see the customer's account and internal systems; you cannot. Treat what the agent says about them (balances, blocks, menu steps, fixes made) as true unless the transcript shows it is wrong, the customer contradicts it, or it breaks a known rule such as asking for a PIN.
 - The transcript was produced automatically by speech recognition from noisy 8 kHz phone audio. It contains transcription errors: wrong or missing words, odd spellings, merged sentences and sometimes wrong speaker labels. Do not penalise the agent for transcription errors. Judge what the agent most plausibly said and did.
 - Personal data was replaced by tags such as [PHONE], [NIDA], [ACCOUNT], [CARD], [NUMBER], [PIN], [EMAIL]. Treat them as the information that was spoken; never penalise the agent for them. A [PIN] tag inside a request made by the agent still means the agent asked for a PIN.
 - When the audio text is unclear, ambiguous or too short to judge a criterion, give your best answer and lower the confidence. Do not guess with high confidence.
@@ -88,11 +90,11 @@ For every criterion return:
 
 Also return:
 - call_reason: the main reason for the call, as a short English label. Prefer one of the listed categories when it fits.
-- resolution_status: resolved, partially_resolved, unresolved, escalated or unknown.
+- resolution_status: resolved (the problem is fixed or the question answered on this call), partially_resolved (clear next steps were given but the problem continues, for example an outage with an expected fix time), unresolved, escalated (handed to another team or a supervisor) or unknown.
 - customer_sentiment: the customer's sentiment by the end of the call: positive, neutral, negative or mixed.
 - summary_sw: a 2-4 sentence summary of the call in Swahili.
 - summary_en: the same summary in English.
-- flags: zero or more of: fraud (agent requests a PIN, password or OTP, social-engineering or a scam), wrong_information (the agent gave incorrect or misleading information), escalation_risk (the customer threatens to complain to TCRA or the media, leave the network, or is very angry), other (anything a supervisor must see). Each flag has a short English description and the segment_idx where it happens.
+- flags: zero or more of: fraud (the AGENT requests a PIN, password or OTP, or takes part in social engineering or a scam; a scam that the customer reports and the agent handles correctly is not fraud, so use other only if a supervisor must see it), wrong_information (the agent gave incorrect or misleading information), escalation_risk (the customer threatens to complain to TCRA or the media, leave the network, or is very angry), other (anything a supervisor must see). Each flag has a short English description and the segment_idx where it happens.
 
 Return only the JSON object."""
 
@@ -170,5 +172,15 @@ def build_speaker_prompt(segments: list[dict], max_lines: int = 40) -> EvalPromp
     return EvalPrompt(SPEAKER_SYSTEM, f"Labels: {', '.join(labels)}\n\n{lines}")
 
 
-def schema_json() -> str:
-    return json.dumps(EVALUATION_SCHEMA)
+def build_eval_schema(sc: ScorecardDefinition) -> dict:
+    """EVALUATION_SCHEMA with criterion_id limited to this scorecard's ids, so the model
+    cannot invent criteria. (Structured outputs do not support minItems, so a missing
+    criterion is caught in code and retried; see LLMProvider.evaluate.)"""
+    schema = copy.deepcopy(EVALUATION_SCHEMA)
+    item = schema["properties"]["criteria"]["items"]
+    item["properties"]["criterion_id"] = {"type": "string", "enum": [c.id for c in sc.criteria]}
+    return schema
+
+
+def schema_json(sc: ScorecardDefinition | None = None) -> str:
+    return json.dumps(build_eval_schema(sc) if sc is not None else EVALUATION_SCHEMA)

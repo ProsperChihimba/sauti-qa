@@ -15,10 +15,10 @@ from typing import Any
 
 from app.config import get_settings
 from app.services.scoring.prompts import (
-    EVALUATION_SCHEMA,
     SPEAKER_SCHEMA,
     EvalPrompt,
     build_eval_prompt,
+    build_eval_schema,
     build_speaker_prompt,
 )
 from app.services.scoring.scorecard import ScorecardDefinition
@@ -51,6 +51,13 @@ def extract_json(text: str) -> dict[str, Any]:
     return data
 
 
+def missing_criteria(raw: Any, sc: ScorecardDefinition) -> list[str]:
+    """Scorecard criteria with no answer in the raw model output."""
+    items = raw.get("criteria") if isinstance(raw, dict) else None
+    got = {str(i.get("criterion_id")) for i in items if isinstance(i, dict)} if isinstance(items, list) else set()
+    return [c.id for c in sc.criteria if c.id not in got]
+
+
 class LLMProvider(ABC):
     name = "base"
     model = ""
@@ -60,7 +67,18 @@ class LLMProvider(ABC):
 
     def evaluate(self, sc: ScorecardDefinition, segments: list[dict], meta: dict | None = None) -> dict:
         prompt = build_eval_prompt(sc, segments, meta)
-        return self.complete_json(prompt, EVALUATION_SCHEMA, "call_evaluation", get_settings().llm_max_tokens)
+        schema = build_eval_schema(sc)
+        max_tokens = get_settings().llm_max_tokens
+        raw = self.complete_json(prompt, schema, "call_evaluation", max_tokens)
+        missing = missing_criteria(raw, sc)
+        if missing:
+            # The model occasionally stops early. Ask once more and keep the more complete answer;
+            # whatever is still missing is handled (and sent to review) by validate_and_repair.
+            log.warning("LLM output missed %d criteria (%s); retrying once", len(missing), ", ".join(missing))
+            retry = self.complete_json(prompt, schema, "call_evaluation", max_tokens)
+            if len(missing_criteria(retry, sc)) < len(missing):
+                raw = retry
+        return raw
 
     def identify_agent(self, segments: list[dict]) -> dict:
         return self.complete_json(build_speaker_prompt(segments), SPEAKER_SCHEMA, "speaker_identification", 2000)

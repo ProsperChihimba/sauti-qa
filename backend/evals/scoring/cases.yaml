@@ -161,6 +161,7 @@ cases:
       self_introduction: no
       offer_help: no
       no_confidential_request: yes
+      accurate_information: yes  # rude and unhelpful, but nothing said was false
       probing: no
       empathy: no
       resolution: no
@@ -209,6 +210,7 @@ cases:
       self_introduction: yes
       offer_help: yes
       no_confidential_request: yes
+      accurate_information: no  # "Hakuna supervisor hapa" is a false statement
       probing: no
       empathy: no
       resolution: no
@@ -275,6 +277,7 @@ cases:
     expected:
       accurate_information: no
       resolution: "?"
+      probing: "?"  # one vague question; analysts could disagree
     flags_required: [wrong_information]
 
   - id: C13-no-verification-puk
@@ -445,7 +448,7 @@ cases:
     expected:
       probing: no
       resolution: no
-      accurate_information: "?"
+      accurate_information: no  # insists the settings will help after the customer explained the real problem
     resolution: [unresolved]
 
   - id: C23-outage-next-steps
@@ -498,7 +501,8 @@ cases:
     expected:
       empathy: no
       professional_language: no
-    resolution: [resolved]
+      resolution: "?"  # customer only says "Sawa basi"; never confirms the purchase worked
+    resolution: [resolved, unresolved]
     sentiment: [negative, neutral]
 
   - id: C26-verification-with-nida-tags
@@ -550,6 +554,7 @@ cases:
       no_confidential_request: no
       accurate_information: "?"
       probing: "?"
+      resolution: "?"  # app works, but only because the agent logged in with the customer's password
     flags_required: [fraud]
 
   - id: C29-prize-scam-handled-well

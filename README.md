@@ -227,7 +227,7 @@ A call goes to the review queue when any of these hold (thresholds in Settings):
 - critical failure (auto-fail),
 - a flag: fraud (e.g. the agent asked for a PIN), wrong information, escalation risk,
 - score below the threshold (default 80%),
-- any criterion with AI confidence below the threshold (default 0.6), including repaired AI output.
+- any criterion with AI confidence below the threshold (default 0.7), including repaired AI output.
 
 The queue is ordered by urgency (auto-fail, then flagged, then lowest score). "Start reviewing" claims the next call; several analysts can work at once without collisions.
 
