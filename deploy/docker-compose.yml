@@ -112,6 +112,27 @@ services:
     depends_on:
       api: { condition: service_healthy }
 
+  # Real speech recognition without an NVIDIA GPU (laptop, ordinary server): --profile cpu-asr.
+  # Slower than the GPU worker (roughly 2-4x the call length), fine for testing and pilots.
+  # Use it instead of gpu-worker, not alongside: both take jobs from the "gpu" queue.
+  asr-cpu:
+    <<: *backend
+    profiles: ["cpu-asr"]
+    build: { context: ../backend, dockerfile: Dockerfile.asr-cpu }
+    image: sauti-qa/backend-asr-cpu:${SAUTI_VERSION:-latest}
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "-Q", "gpu", "--concurrency", "1", "--loglevel", "INFO", "-n", "asr-cpu@%h"]
+    environment:
+      <<: *backend-env
+      ASR_DEVICE: cpu
+      DIARIZATION_BACKEND: none  # pyannote is not in the CPU image; stereo calls need none
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      TRANSFORMERS_OFFLINE: ${HF_HUB_OFFLINE:-0}
+    volumes:
+      - storage:/data/storage
+      - models:/models
+    depends_on:
+      api: { condition: service_healthy }
+
   beat:
     <<: *backend
     command: ["celery", "-A", "app.workers.celery_app", "beat", "--loglevel", "INFO", "-s", "/tmp/celerybeat-schedule"]
