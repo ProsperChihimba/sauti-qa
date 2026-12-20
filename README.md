@@ -26,17 +26,39 @@ recorder ──▶ upload / SFTP inbox / REST API
 
 ## Contents
 
-1. [Quick start (demo, no GPU)](#quick-start-demo-no-gpu)
-2. [Production setup](#production-setup)
-3. [Getting calls in](#getting-calls-in)
-4. [Choosing models](#choosing-models)
-5. [Going fully on-prem / offline](#going-fully-on-prem--offline)
-6. [Data protection checklist (Tanzania PDPA)](#data-protection-checklist-tanzania-personal-data-protection-act)
-7. [Scorecards, scoring and review routing](#scorecards-scoring-and-review-routing)
-8. [Reports](#reports)
-9. [Continuous improvement: fine-tuning Whisper](#continuous-improvement-fine-tuning-whisper)
-10. [Operations](#operations)
-11. [Development](#development)
+1. [Test it on your own computer](#test-it-on-your-own-computer)
+2. [Quick start (demo, no GPU)](#quick-start-demo-no-gpu)
+3. [Production setup](#production-setup)
+4. [Getting calls in](#getting-calls-in)
+5. [Choosing models](#choosing-models)
+6. [Going fully on-prem / offline](#going-fully-on-prem--offline)
+7. [Data protection checklist (Tanzania PDPA)](#data-protection-checklist-tanzania-personal-data-protection-act)
+8. [Scorecards, scoring and review routing](#scorecards-scoring-and-review-routing)
+9. [Reports](#reports)
+10. [Continuous improvement: fine-tuning Whisper](#continuous-improvement-fine-tuning-whisper)
+11. [Operations](#operations)
+12. [Development](#development)
+
+## Test it on your own computer
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it, then from this folder:
+
+```bash
+bash deploy/local-test.sh            # demo: 40 sample calls, ready in minutes
+bash deploy/local-test.sh --real     # your own recordings (see below)
+bash deploy/local-test.sh --stop     # stop (data kept);  --wipe  deletes all test data
+```
+
+The script writes a local `.env` with random passwords, builds and starts everything, and prints the address (http://localhost) and the admin login.
+
+`--real` transcribes your own recordings with the Swahili BuzzASR model on the CPU (no GPU needed) and, if you paste an Anthropic API key when asked, scores them with Claude. Things to know:
+
+- **Memory:** give Docker at least 10 GB (Docker Desktop: Settings, Resources, Memory).
+- **Speed:** about 3-4 minutes of processing per minute of speech on a 4-core laptop. Start with a few short calls. On a Swahili read-speech benchmark (FLEURS) the model got 12% word error rate this way.
+- **Recordings:** stereo (agent and customer on separate channels) gives labelled speakers; set which side is the agent under Settings. Mono calls are transcribed and scored, but without speaker labels (the diarization model is GPU-only).
+- **Data:** with Claude, redacted transcripts are sent to Anthropic. Only use recordings you have permission to send. Without a key the mock scorer runs and transcripts stay on your computer.
+
+The first `--real` run downloads the model once (about 3 GB). The CPU worker can also run on any server without a GPU: start the stack with `--profile cpu-asr` instead of `--profile gpu`.
 
 ## Quick start (demo, no GPU)
 
@@ -93,6 +115,7 @@ Services:
 | `api` | FastAPI; runs migrations on start | 1+ |
 | `cpu-worker` | queues `cpu` (audio prep, exports), `llm` (speaker ID, scoring), `maintenance` | add replicas for throughput |
 | `gpu-worker` | queue `gpu` (ASR + diarization), one model per process | one per GPU |
+| `asr-cpu` (profile `cpu-asr`) | queue `gpu` on a machine without a GPU: Whisper on CPU, no diarization | 1, instead of `gpu-worker` |
 | `beat` | schedules stuck-job recovery (5 min) and audio retention purge (hourly) | exactly 1 |
 | `inbox` | watches the SFTP inbox folder | exactly 1 |
 | `postgres`, `redis` | data, queue | 1 |

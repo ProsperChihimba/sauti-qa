@@ -70,7 +70,14 @@ def energy_vad(audio: np.ndarray, sr: int = 16000, frame_ms: int = 30, threshold
 def _silero():
     from silero_vad import get_speech_timestamps, load_silero_vad
 
-    return load_silero_vad(), get_speech_timestamps
+    # The ONNX model needs only onnxruntime; the default TorchScript model needs
+    # torch.jit, which recent PyTorch releases no longer ship.
+    try:
+        import onnxruntime  # noqa: F401
+
+        return load_silero_vad(onnx=True), get_speech_timestamps
+    except ImportError:
+        return load_silero_vad(), get_speech_timestamps
 
 
 def silero_vad(audio: np.ndarray, sr: int = 16000) -> list[Region]:
@@ -93,6 +100,9 @@ def detect_speech(audio: np.ndarray, sr: int = 16000, max_len: float = 28.0) -> 
             raw = silero_vad(audio, sr)
         except ImportError:
             log.warning("silero-vad not installed; using energy VAD")
+            raw = energy_vad(audio, sr)
+        except Exception:  # noqa: BLE001 - a broken VAD model must not fail the call
+            log.exception("silero-vad failed; using energy VAD")
             raw = energy_vad(audio, sr)
     else:
         raw = energy_vad(audio, sr)
