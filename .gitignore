@@ -12,3 +12,4 @@ web/out/
 .env.ci
 ci-call.wav
 report.xlsx
+.demo-seeded
