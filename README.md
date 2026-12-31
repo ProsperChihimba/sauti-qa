@@ -60,6 +60,18 @@ The script writes a local `.env` with random passwords, builds and starts everyt
 
 The first `--real` run downloads the model once (about 3 GB). The CPU worker can also run on any server without a GPU: start the stack with `--profile cpu-asr` instead of `--profile gpu`.
 
+### A demo server you can open from anywhere
+
+To show the demo (sample calls only, no real recordings) on a phone or to others, rent a small Ubuntu server (2 GB of memory is enough) and paste this as its startup script ("user data") when you create it:
+
+```bash
+#!/bin/bash
+export SAUTI_ADMIN_EMAIL=you@example.com SAUTI_ADMIN_PASSWORD='choose-a-long-password'
+curl -fsSL https://raw.githubusercontent.com/ProsperChihimba/sauti-qa/main/deploy/demo-server.sh | bash
+```
+
+After 15-20 minutes it is at `https://<server-ip>.sslip.io`, with a real HTTPS certificate and no domain needed. Running the same command again on the server updates it. Progress is in `/var/log/sauti-demo.log`.
+
 ## Quick start (demo, no GPU)
 
 The mock speech and LLM providers return a realistic Swahili customer-care dialogue, so the whole platform runs on a laptop.
