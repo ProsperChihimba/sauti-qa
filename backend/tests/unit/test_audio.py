@@ -43,3 +43,21 @@ def test_empty_env_values_mean_unset(monkeypatch):
     s = Settings()
     assert s.llm_effort is None and s.asr_model is None and s.asr_openai_base_url is None
     assert s.review_score_threshold == 80.0
+
+
+def test_broken_silero_falls_back_to_energy_vad(monkeypatch):
+    # e.g. the TorchScript model on a PyTorch release without torch.jit
+    from app.config import get_settings
+    from app.services.audio import vad
+
+    def broken(*a, **k):
+        raise AttributeError("module 'torch.jit' has no attribute 'load'")
+
+    monkeypatch.setenv("VAD_BACKEND", "silero")
+    get_settings.cache_clear()
+    monkeypatch.setattr(vad, "silero_vad", broken)
+    try:
+        audio = normalize_gain(_tone(0.2))
+        assert vad.detect_speech(audio) == vad.merge_regions(energy_vad(audio), duration=2.0, max_len=28.0)
+    finally:
+        get_settings.cache_clear()

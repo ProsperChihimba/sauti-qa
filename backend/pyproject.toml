@@ -38,6 +38,17 @@ gpu = [
     "faster-whisper>=1.0",
     "pyannote.audio>=3.3",
     "silero-vad>=5.1",
+    "onnxruntime>=1.17",  # Silero VAD ONNX model (recent PyTorch has no torch.jit)
+    "soundfile>=0.12",
+]
+# CPU transcription worker (Dockerfile.asr-cpu). PyTorch itself is installed from
+# the CPU-only wheel index first, so these do not pull in CUDA.
+asr-cpu = [
+    "transformers>=4.44",
+    "accelerate>=0.33",
+    "faster-whisper>=1.0",
+    "silero-vad>=5.1",
+    "onnxruntime>=1.17",
     "soundfile>=0.12",
 ]
 # Fine-tuning script dependencies.

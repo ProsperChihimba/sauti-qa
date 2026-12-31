@@ -1,0 +1,17 @@
+# CPU transcription worker: Whisper ASR on a machine without an NVIDIA GPU (a laptop
+# or an ordinary server). Same code as the GPU worker, with CPU-only PyTorch (about
+# 1 GB instead of several GB of CUDA libraries) and no speaker diarization (pyannote):
+# stereo calls work fully; mono calls are scored with unlabelled speakers.
+# Expect roughly 2-4x the call length to transcribe on a 4-core machine.
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    HF_HOME=/models/hf
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libsndfile1 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
+COPY pyproject.toml ./
+RUN mkdir app && touch app/__init__.py && pip install ".[asr-cpu]" && rm -rf app
+COPY . .
+RUN pip install --no-deps . && useradd -r -u 10001 sauti && mkdir -p /models /data/storage && chown -R sauti /models /data
+USER sauti
+CMD ["celery", "-A", "app.workers.celery_app", "worker", "-Q", "gpu", "--concurrency", "1", "--loglevel", "INFO", "-n", "asr-cpu@%h"]
